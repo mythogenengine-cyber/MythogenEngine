@@ -75,6 +75,42 @@
       "series": null
     },
     {
+      "id": "微軟停機之後企業主和投資者該重看的AI帳",
+      "slug": "/docs/notes/ai-ledger-after-microsoft-outage",
+      "title": "微軟停機之後，企業主和投資者該重看的 AI 帳：越來越多人心知肚明，卻要等危機才拆穿",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "微軟",
+          "企業 AI",
+          "AI 產業",
+          "系統風險"
+        ],
+        "en": [
+          "microsoft",
+          "enterprise-ai",
+          "ai-industry",
+          "systemic-risk"
+        ]
+      },
+      "keywords": [
+        "影子 AI",
+        "AI-washing",
+        "知識隱藏",
+        "Microsoft 365 停機",
+        "企業 AI 轉型"
+      ],
+      "summary": "AI 讓更多人看穿企業的包裝，拆穿卻要等危機；企業主和投資者看到的 AI 數字只是明帳。",
+      "status": "published",
+      "reading_time": 12,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
       "id": "微軟365停了近一日修補要到2027年",
       "slug": "/docs/notes/microsoft-365-outage-risks",
       "title": "微軟 365 停了近一日，修補要到 2027 年：事故報告沒有說的風險",
@@ -3161,6 +3197,42 @@
       "series": null
     },
     {
+      "id": "微軟停機之後企業主和投資者該重看的AI帳",
+      "slug": "/docs/notes/ai-ledger-after-microsoft-outage",
+      "title": "微軟停機之後，企業主和投資者該重看的 AI 帳：越來越多人心知肚明，卻要等危機才拆穿",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "微軟",
+          "企業 AI",
+          "AI 產業",
+          "系統風險"
+        ],
+        "en": [
+          "microsoft",
+          "enterprise-ai",
+          "ai-industry",
+          "systemic-risk"
+        ]
+      },
+      "keywords": [
+        "影子 AI",
+        "AI-washing",
+        "知識隱藏",
+        "Microsoft 365 停機",
+        "企業 AI 轉型"
+      ],
+      "summary": "AI 讓更多人看穿企業的包裝，拆穿卻要等危機；企業主和投資者看到的 AI 數字只是明帳。",
+      "status": "published",
+      "reading_time": 12,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
       "id": "微軟365停了近一日修補要到2027年",
       "slug": "/docs/notes/microsoft-365-outage-risks",
       "title": "微軟 365 停了近一日，修補要到 2027 年：事故報告沒有說的風險",
@@ -6163,6 +6235,42 @@
       "summary": "We miss bad people's comeuppance only because we lost touch. Downturns don't sort good from bad; what protects you is a way out.",
       "status": "published",
       "reading_time": 7,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
+      "id": "微軟停機之後企業主和投資者該重看的AI帳",
+      "slug": "/docs/notes/ai-ledger-after-microsoft-outage",
+      "title": "After the Microsoft Outage, the AI Ledger Business Owners and Investors Should Re-read: More People Can See Through the Packaging, but It Takes a Crisis to Expose It",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "微軟",
+          "企業 AI",
+          "AI 產業",
+          "系統風險"
+        ],
+        "en": [
+          "microsoft",
+          "enterprise-ai",
+          "ai-industry",
+          "systemic-risk"
+        ]
+      },
+      "keywords": [
+        "shadow AI",
+        "AI-washing",
+        "knowledge hiding",
+        "Microsoft 365 outage",
+        "enterprise AI transformation"
+      ],
+      "summary": "AI lets more people see through corporate packaging, but exposure waits for a crisis; the AI figures owners and investors see are only the official ledger.",
+      "status": "published",
+      "reading_time": 18,
       "sidebar_position": 20261209,
       "series": null
     },

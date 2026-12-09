@@ -1,6 +1,80 @@
 {
   "zh-Hant": [
     {
+      "id": "advance-payment-entry-fee",
+      "slug": "/docs/notes/advance-payment-entry-fee",
+      "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "capital-structure",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "墊支",
+          "建造業",
+          "槓桿",
+          "風險轉嫁",
+          "香港"
+        ],
+        "en": [
+          "advance-payment",
+          "construction-industry",
+          "leverage",
+          "risk-shifting",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "大判與判頭",
+        "保證金",
+        "先收款後付款",
+        "建造業付款保障條例",
+        "成敗論英雄"
+      ],
+      "summary": "合約只是告人的權利；墊支變成入場費後，行業篩選槓桿最大的人，風險推到最無路可退的一層。",
+      "status": "published",
+      "reading_time": 8,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
+      "id": "lost-touch-no-comeuppance",
+      "slug": "/docs/notes/lost-touch-no-comeuppance",
+      "title": "看不到報應，只是因為斷了聯絡：好人壞人在下行週期裡一樣會倒下",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "media-literacy",
+      "category": "認知與敘事",
+      "tags": {
+        "zh": [
+          "下行週期",
+          "資訊盲區",
+          "退出機制",
+          "香港"
+        ],
+        "en": [
+          "downturn",
+          "information-blind-spot",
+          "exit-mechanism",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "呂奇",
+        "斷聯",
+        "因果報應",
+        "時勢",
+        "三衰六旺"
+      ],
+      "summary": "看不到壞人的報應只因斷了聯絡；下行週期不分好壞，保得住自己的不是好人身份，而是退路。",
+      "status": "published",
+      "reading_time": 5,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
       "id": "微軟365停了近一日修補要到2027年",
       "slug": "/docs/notes/microsoft-365-outage-risks",
       "title": "微軟 365 停了近一日，修補要到 2027 年：事故報告沒有說的風險",
@@ -3013,6 +3087,80 @@
   ],
   "zh-HK": [
     {
+      "id": "advance-payment-entry-fee",
+      "slug": "/docs/notes/advance-payment-entry-fee",
+      "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "capital-structure",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "墊支",
+          "建造業",
+          "槓桿",
+          "風險轉嫁",
+          "香港"
+        ],
+        "en": [
+          "advance-payment",
+          "construction-industry",
+          "leverage",
+          "risk-shifting",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "大判與判頭",
+        "保證金",
+        "先收款後付款",
+        "建造業付款保障條例",
+        "成敗論英雄"
+      ],
+      "summary": "合約只是告人的權利；墊支變成入場費後，行業篩選槓桿最大的人，風險推到最無路可退的一層。",
+      "status": "published",
+      "reading_time": 8,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
+      "id": "lost-touch-no-comeuppance",
+      "slug": "/docs/notes/lost-touch-no-comeuppance",
+      "title": "看不到報應，只是因為斷了聯絡：好人壞人在下行週期裡一樣會倒下",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "media-literacy",
+      "category": "認知與敘事",
+      "tags": {
+        "zh": [
+          "下行週期",
+          "資訊盲區",
+          "退出機制",
+          "香港"
+        ],
+        "en": [
+          "downturn",
+          "information-blind-spot",
+          "exit-mechanism",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "呂奇",
+        "斷聯",
+        "因果報應",
+        "時勢",
+        "三衰六旺"
+      ],
+      "summary": "看不到壞人的報應只因斷了聯絡；下行週期不分好壞，保得住自己的不是好人身份，而是退路。",
+      "status": "published",
+      "reading_time": 5,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
       "id": "微軟365停了近一日修補要到2027年",
       "slug": "/docs/notes/microsoft-365-outage-risks",
       "title": "微軟 365 停了近一日，修補要到 2027 年：事故報告沒有說的風險",
@@ -5944,6 +6092,80 @@
     }
   ],
   "en": [
+    {
+      "id": "advance-payment-entry-fee",
+      "slug": "/docs/notes/advance-payment-entry-fee",
+      "title": "A Contract Won't Get You Paid: How Fronting the Money Became the Entry Fee, and How the Risk Is Pushed Down to Those With Nowhere Left to Go",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "capital-structure",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "墊支",
+          "建造業",
+          "槓桿",
+          "風險轉嫁",
+          "香港"
+        ],
+        "en": [
+          "advance-payment",
+          "construction-industry",
+          "leverage",
+          "risk-shifting",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "main contractor and subcontractor",
+        "deposit vetting",
+        "pay when paid",
+        "Security of Payment Ordinance",
+        "judging by success"
+      ],
+      "summary": "A contract is only the right to sue. Once fronting becomes the entry fee, the industry selects for leverage and pushes risk to those with nowhere to go.",
+      "status": "published",
+      "reading_time": 11,
+      "sidebar_position": 20261209,
+      "series": null
+    },
+    {
+      "id": "lost-touch-no-comeuppance",
+      "slug": "/docs/notes/lost-touch-no-comeuppance",
+      "title": "You Don't See the Comeuppance Because You Lost Touch: In a Downturn, Good People and Bad Fall Alike",
+      "date": "2026-12-09T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "media-literacy",
+      "category": "認知與敘事",
+      "tags": {
+        "zh": [
+          "下行週期",
+          "資訊盲區",
+          "退出機制",
+          "香港"
+        ],
+        "en": [
+          "downturn",
+          "information-blind-spot",
+          "exit-mechanism",
+          "hong-kong"
+        ]
+      },
+      "keywords": [
+        "Lui Kei",
+        "losing touch",
+        "karma",
+        "the times",
+        "ups and downs"
+      ],
+      "summary": "We miss bad people's comeuppance only because we lost touch. Downturns don't sort good from bad; what protects you is a way out.",
+      "status": "published",
+      "reading_time": 7,
+      "sidebar_position": 20261209,
+      "series": null
+    },
     {
       "id": "微軟365停了近一日修補要到2027年",
       "slug": "/docs/notes/microsoft-365-outage-risks",

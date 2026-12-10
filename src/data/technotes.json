@@ -37,6 +37,42 @@
       "series": null
     },
     {
+      "id": "付錢買排他會被判派工程師幫你做不會",
+      "slug": "/docs/notes/intel-nvidia-two-hands-monopoly",
+      "title": "付錢買排他會被判，派工程師幫你做不會：Intel 和 Nvidia 兩代壟斷的同一套手法",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "壟斷",
+          "反壟斷",
+          "半導體",
+          "平台鎖定"
+        ],
+        "en": [
+          "monopoly",
+          "antitrust",
+          "semiconductors",
+          "platform-lock-in"
+        ]
+      },
+      "keywords": [
+        "Intel",
+        "Nvidia",
+        "CUDA",
+        "歐盟反壟斷",
+        "AMD"
+      ],
+      "summary": "Intel 付錢與派工程師兩手並用，法院只判得到付錢；Nvidia 把另一隻手做成了生意。",
+      "status": "published",
+      "reading_time": 11,
+      "sidebar_position": 20261211,
+      "series": null
+    },
+    {
       "id": "advance-payment-entry-fee",
       "slug": "/docs/notes/advance-payment-entry-fee",
       "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
@@ -3195,6 +3231,42 @@
       "series": null
     },
     {
+      "id": "付錢買排他會被判派工程師幫你做不會",
+      "slug": "/docs/notes/intel-nvidia-two-hands-monopoly",
+      "title": "付錢買排他會被判，派工程師幫你做不會：Intel 和 Nvidia 兩代壟斷的同一套手法",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "壟斷",
+          "反壟斷",
+          "半導體",
+          "平台鎖定"
+        ],
+        "en": [
+          "monopoly",
+          "antitrust",
+          "semiconductors",
+          "platform-lock-in"
+        ]
+      },
+      "keywords": [
+        "Intel",
+        "Nvidia",
+        "CUDA",
+        "歐盟反壟斷",
+        "AMD"
+      ],
+      "summary": "Intel 付錢與派工程師兩手並用，法院只判得到付錢；Nvidia 把另一隻手做成了生意。",
+      "status": "published",
+      "reading_time": 11,
+      "sidebar_position": 20261211,
+      "series": null
+    },
+    {
       "id": "advance-payment-entry-fee",
       "slug": "/docs/notes/advance-payment-entry-fee",
       "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
@@ -6270,6 +6342,42 @@
       "status": "published",
       "reading_time": 9,
       "sidebar_position": 20261210,
+      "series": null
+    },
+    {
+      "id": "付錢買排他會被判派工程師幫你做不會",
+      "slug": "/docs/notes/intel-nvidia-two-hands-monopoly",
+      "title": "Paying for Exclusivity Gets You Fined, Sending Engineers Doesn't: The Same Playbook Behind Intel's and Nvidia's Monopolies",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "platform-monopoly",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "壟斷",
+          "反壟斷",
+          "半導體",
+          "平台鎖定"
+        ],
+        "en": [
+          "monopoly",
+          "antitrust",
+          "semiconductors",
+          "platform-lock-in"
+        ]
+      },
+      "keywords": [
+        "Intel",
+        "Nvidia",
+        "CUDA",
+        "EU antitrust",
+        "AMD"
+      ],
+      "summary": "Intel paid and sent engineers; courts could only see the payments. Nvidia built its business on the other hand.",
+      "status": "published",
+      "reading_time": 18,
+      "sidebar_position": 20261211,
       "series": null
     },
     {

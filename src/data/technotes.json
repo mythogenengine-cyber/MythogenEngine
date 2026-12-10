@@ -1,6 +1,42 @@
 {
   "zh-Hant": [
     {
+      "id": "禁賣不禁租美國補上算力租用的漏洞",
+      "slug": "/docs/notes/rent-not-sell-export-controls",
+      "title": "禁賣不禁租：美國補上算力租用的漏洞，執法看到的仍然只是文件",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "export-controls",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "出口管制",
+          "AI 晶片",
+          "地緣政治",
+          "監管"
+        ],
+        "en": [
+          "export-controls",
+          "ai-chips",
+          "geopolitics",
+          "regulation"
+        ]
+      },
+      "keywords": [
+        "遠端存取",
+        "BIS",
+        "Megaspeed",
+        "Nvidia",
+        "算力租用"
+      ],
+      "summary": "出口管制補上算力租用，量的仍是總部和申報，漏洞搬到了文件裡。",
+      "status": "published",
+      "reading_time": 6,
+      "sidebar_position": 20261210,
+      "series": null
+    },
+    {
       "id": "advance-payment-entry-fee",
       "slug": "/docs/notes/advance-payment-entry-fee",
       "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
@@ -3123,6 +3159,42 @@
   ],
   "zh-HK": [
     {
+      "id": "禁賣不禁租美國補上算力租用的漏洞",
+      "slug": "/docs/notes/rent-not-sell-export-controls",
+      "title": "禁賣不禁租：美國補上算力租用的漏洞，執法看到的仍然只是文件",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "export-controls",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "出口管制",
+          "AI 晶片",
+          "地緣政治",
+          "監管"
+        ],
+        "en": [
+          "export-controls",
+          "ai-chips",
+          "geopolitics",
+          "regulation"
+        ]
+      },
+      "keywords": [
+        "遠端存取",
+        "BIS",
+        "Megaspeed",
+        "Nvidia",
+        "算力租用"
+      ],
+      "summary": "出口管制補上算力租用，量的仍是總部和申報，漏洞搬到了文件裡。",
+      "status": "published",
+      "reading_time": 6,
+      "sidebar_position": 20261210,
+      "series": null
+    },
+    {
       "id": "advance-payment-entry-fee",
       "slug": "/docs/notes/advance-payment-entry-fee",
       "title": "有合約也收不到錢：墊支如何變成入場費，風險又如何推到最無路可退的一層",
@@ -6164,6 +6236,42 @@
     }
   ],
   "en": [
+    {
+      "id": "禁賣不禁租美國補上算力租用的漏洞",
+      "slug": "/docs/notes/rent-not-sell-export-controls",
+      "title": "Banned from Buying, Free to Rent: The US Closed the Compute-Rental Loophole, but Enforcement Still Sees Only Paperwork",
+      "date": "2026-12-10T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "export-controls",
+      "category": "產業與資本競爭",
+      "tags": {
+        "zh": [
+          "出口管制",
+          "AI 晶片",
+          "地緣政治",
+          "監管"
+        ],
+        "en": [
+          "export-controls",
+          "ai-chips",
+          "geopolitics",
+          "regulation"
+        ]
+      },
+      "keywords": [
+        "remote access",
+        "BIS",
+        "Megaspeed",
+        "Nvidia",
+        "compute rental"
+      ],
+      "summary": "Export controls now cover rented compute, but they still measure headquarters and filings; the loophole moved into the paperwork.",
+      "status": "published",
+      "reading_time": 9,
+      "sidebar_position": 20261210,
+      "series": null
+    },
     {
       "id": "advance-payment-entry-fee",
       "slug": "/docs/notes/advance-payment-entry-fee",

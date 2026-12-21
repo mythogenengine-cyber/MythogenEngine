@@ -155,7 +155,7 @@ Each time a rule changes, one proxy is swapped for another: where the chip went 
 **The next three pieces in this series**
 
 - Nation: "Banned to Sell, Free to Rent: Export Controls Tracked Where Chips Went, and Only From 19 November Who Uses the Compute" — next
-- Individual: "QB Never Lied: *Puella Magi Madoka Magica* Shows a Contract the Law Won't Call Fraud" — late December
+- Individual: "[QB Never Lied: *Puella Magi Madoka Magica* Shows a Contract the Law Won't Call Fraud](/en/docs/notes/qb-never-lied)" — late December
 - Company: "Intel Paid for Exclusivity, Nvidia Does Your Development: Two Generations of Chip Monopoly, One Playbook" — from late December
 
 ## Sources

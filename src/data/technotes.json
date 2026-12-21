@@ -1,6 +1,82 @@
 {
   "zh-Hant": [
     {
+      "id": "price-tag-gone-ai-courses",
+      "slug": "/docs/notes/price-tag-gone-ai-courses",
+      "title": "明碼實價消失之後：AI 很有用，問題在課程；割韭菜的課躲進私域，控制了你聽到的聲音",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "ai-courses",
+      "category": "教育與勞動",
+      "tags": {
+        "zh": [
+          "賣課經濟",
+          "私域流量",
+          "焦慮套利",
+          "明碼實價",
+          "AI 教育"
+        ],
+        "en": [
+          "course-selling-economy",
+          "private-domain-traffic",
+          "anxiety-arbitrage",
+          "transparent-pricing",
+          "ai-education"
+        ]
+      },
+      "keywords": [
+        "龍蝦課",
+        "車志健",
+        "私域",
+        "鹿鼎記",
+        "半導體產業與學術討論區"
+      ],
+      "summary": "AI 本身很有用，問題在課程；割韭菜的課躲進私域控制了你聽到的聲音，連最懂內功的人也在賣速成。",
+      "status": "published",
+      "reading_time": 11,
+      "sidebar_position": 20261221,
+      "series": null
+    },
+    {
+      "id": "qb-never-lied",
+      "slug": "/docs/notes/qb-never-lied",
+      "title": "QB 沒有說謊：權利寫在合約上，責任藏在沒說的地方，法律算不上騙，傷害照樣發生",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "zh-Hant",
+      "section": "sober-record",
+      "topic": "contract-grey-zone",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "灰色地帶",
+          "合約權責",
+          "個人擔保",
+          "課程貸款",
+          "維權成本"
+        ],
+        "en": [
+          "grey-zone",
+          "contract-rights-and-liabilities",
+          "personal-guarantee",
+          "course-financing",
+          "cost-of-enforcement"
+        ]
+      },
+      "keywords": [
+        "魔法少女小圓",
+        "QB",
+        "樂風集團",
+        "不作為詐欺",
+        "公平交易法第21條"
+      ],
+      "summary": "每一句都真，責任藏在沒說的地方，法律算不上騙，傷害照樣發生；就算寫明了，也要告得起。",
+      "status": "published",
+      "reading_time": 12,
+      "sidebar_position": 20261221,
+      "series": null
+    },
+    {
       "id": "禁賣不禁租美國補上算力租用的漏洞",
       "slug": "/docs/notes/rent-not-sell-export-controls",
       "title": "禁賣不禁租：美國補上算力租用的漏洞，執法看到的仍然只是文件",
@@ -3195,6 +3271,82 @@
   ],
   "zh-HK": [
     {
+      "id": "price-tag-gone-ai-courses",
+      "slug": "/docs/notes/price-tag-gone-ai-courses",
+      "title": "明碼實價消失之後：AI 很有用，問題在課程；割韭菜的課躲進私域，控制了你聽到的聲音",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "ai-courses",
+      "category": "教育與勞動",
+      "tags": {
+        "zh": [
+          "賣課經濟",
+          "私域流量",
+          "焦慮套利",
+          "明碼實價",
+          "AI 教育"
+        ],
+        "en": [
+          "course-selling-economy",
+          "private-domain-traffic",
+          "anxiety-arbitrage",
+          "transparent-pricing",
+          "ai-education"
+        ]
+      },
+      "keywords": [
+        "龍蝦課",
+        "車志健",
+        "私域",
+        "鹿鼎記",
+        "半導體產業與學術討論區"
+      ],
+      "summary": "AI 本身很有用，問題在課程；割韭菜的課躲進私域控制了你聽到的聲音，連最懂內功的人也在賣速成。",
+      "status": "published",
+      "reading_time": 11,
+      "sidebar_position": 20261221,
+      "series": null
+    },
+    {
+      "id": "qb-never-lied",
+      "slug": "/docs/notes/qb-never-lied",
+      "title": "QB 沒有說謊：權利寫在合約上，責任藏在沒說的地方，法律算不上騙，傷害照樣發生",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "zh-HK",
+      "section": "sober-record",
+      "topic": "contract-grey-zone",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "灰色地帶",
+          "合約權責",
+          "個人擔保",
+          "課程貸款",
+          "維權成本"
+        ],
+        "en": [
+          "grey-zone",
+          "contract-rights-and-liabilities",
+          "personal-guarantee",
+          "course-financing",
+          "cost-of-enforcement"
+        ]
+      },
+      "keywords": [
+        "魔法少女小圓",
+        "QB",
+        "樂風集團",
+        "不作為詐欺",
+        "公平交易法第21條"
+      ],
+      "summary": "每一句都真，責任藏在沒說的地方，法律算不上騙，傷害照樣發生；就算寫明了，也要告得起。",
+      "status": "published",
+      "reading_time": 12,
+      "sidebar_position": 20261221,
+      "series": null
+    },
+    {
       "id": "禁賣不禁租美國補上算力租用的漏洞",
       "slug": "/docs/notes/rent-not-sell-export-controls",
       "title": "禁賣不禁租：美國補上算力租用的漏洞，執法看到的仍然只是文件",
@@ -6308,6 +6460,82 @@
     }
   ],
   "en": [
+    {
+      "id": "price-tag-gone-ai-courses",
+      "slug": "/docs/notes/price-tag-gone-ai-courses",
+      "title": "After the Price Tag Disappeared: AI Is Useful, the Problem Is the Courses — and the Fleecing Courses Have Retreated into Private Groups That Control What You Hear",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "ai-courses",
+      "category": "教育與勞動",
+      "tags": {
+        "zh": [
+          "賣課經濟",
+          "私域流量",
+          "焦慮套利",
+          "明碼實價",
+          "AI 教育"
+        ],
+        "en": [
+          "course-selling-economy",
+          "private-domain-traffic",
+          "anxiety-arbitrage",
+          "transparent-pricing",
+          "ai-education"
+        ]
+      },
+      "keywords": [
+        "OpenClaw lobster courses",
+        "Brian Cha",
+        "private-domain traffic",
+        "The Deer and the Cauldron",
+        "semiconductor discussion group"
+      ],
+      "summary": "AI itself is useful; the problem is the courses. Fleecing courses retreated into private groups that control what you hear, until even experts sell shortcuts.",
+      "status": "published",
+      "reading_time": 12,
+      "sidebar_position": 20261221,
+      "series": null
+    },
+    {
+      "id": "qb-never-lied",
+      "slug": "/docs/notes/qb-never-lied",
+      "title": "QB Never Lied: The Rights Are in the Contract, the Liabilities Are in What Goes Unsaid — Not Fraud in Law, Harmful All the Same",
+      "date": "2026-12-21T00:00:00.000Z",
+      "lang": "en",
+      "section": "sober-record",
+      "topic": "contract-grey-zone",
+      "category": "資本與退出機制",
+      "tags": {
+        "zh": [
+          "灰色地帶",
+          "合約權責",
+          "個人擔保",
+          "課程貸款",
+          "維權成本"
+        ],
+        "en": [
+          "grey-zone",
+          "contract-rights-and-liabilities",
+          "personal-guarantee",
+          "course-financing",
+          "cost-of-enforcement"
+        ]
+      },
+      "keywords": [
+        "Puella Magi Madoka Magica",
+        "Kyubey",
+        "Lok Fung Group",
+        "fraud by omission",
+        "Taiwan Fair Trade Act Article 21"
+      ],
+      "summary": "Every sentence is true, the liabilities sit in what goes unsaid, and the harm happens anyway. Even when written down, you still have to be able to afford to sue.",
+      "status": "published",
+      "reading_time": 13,
+      "sidebar_position": 20261221,
+      "series": null
+    },
     {
       "id": "禁賣不禁租美國補上算力租用的漏洞",
       "slug": "/docs/notes/rent-not-sell-export-controls",

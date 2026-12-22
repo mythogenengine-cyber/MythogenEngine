@@ -116,6 +116,11 @@ const config = {
             label: '散文',
           },
           {
+            to: '/demos',
+            position: 'left',
+            label: '程式示範',
+          },
+          {
             to: '/about',
             position: 'left',
             label: '關於',

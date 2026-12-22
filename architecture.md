@@ -226,6 +226,14 @@ src/
 - [ ] Navbar 更新：在 `docusaurus.config.js` 加入導覽項目
 - [ ] 靜態資源歸位：遊戲/論壇的專屬資源放 `static/<module-name>/`
 
+### 6.5 Demos（程式示範，2026-12 上線）
+
+- 入口頁 `src/pages/demos.tsx`，路由 `/demos`；名稱、介紹、清單全部在 `src/data/demos.json`
+- 每個程式是獨立網頁，放在 `static/demo/<id>/index.html`，網址 `/demo/<id>/`。不使用 `docs/`，不受網址鎖管理
+- 入口用複數 `/demos`、程式用單數 `/demo/`，刻意分開：避免 `demos.html` 與同名資料夾在 GitHub Pages 上衝突
+- 新增程式：建 `static/demo/<id>/`（連同 `preview.jpg`，1200×630），再在 `demos.json` 的 `items` 加一項
+- 程式自己處理語言（可多於全站三個語系）；用到的函式庫放在同一資料夾，不靠外部 CDN
+
 ---
 
 ## 7. 命名慣例

@@ -19,6 +19,10 @@
     "message": "散文",
     "description": "Navbar item with label 散文"
   },
+  "item.label.程式示範": {
+    "message": "程式示範",
+    "description": "Navbar item with label 程式示範"
+  },
   "item.label.關於": {
     "message": "關於",
     "description": "Navbar item with label 關於"

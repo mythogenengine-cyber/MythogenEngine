@@ -46,6 +46,7 @@ b,.n{font-variant-numeric:tabular-nums}
 <style>
 #top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:7px 16px;background:var(--deep);color:#fff}
 #vr{display:flex;align-items:center;gap:8px;margin-left:auto;min-height:40px;padding:4px 14px;background:none;border:1.5px solid #8fb5b0;color:#fff;font-weight:600}#vr:hover{background:#ffffff1c}#vr.ready{background:#ffc93a;border-color:#ffc93a;color:#1c1500}
+dialog{max-width:min(560px,94vw);border:0;border-radius:14px;padding:22px 24px;color:var(--ink);background:#fff;box-shadow:0 12px 50px #0008}dialog::backdrop{background:#0b2b2ab0}dialog h2{margin:0 0 10px;font-size:20px}dialog .x{float:right;border:0;font-size:22px;line-height:1;padding:4px 10px}
 #vrHint{max-width:460px;border:0;border-radius:14px;padding:22px 24px;color:var(--ink);box-shadow:0 12px 50px #0008}#vrHint::backdrop{background:#0b2b2ab0}#vrHint h2{margin:0 0 10px;font-size:20px}#vrHint p{margin:8px 0}#vrHint code{display:block;padding:9px 12px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere;font-size:15px}
 #home{color:#fff;text-decoration:none;font-weight:600;padding:6px 0}#home:hover{text-decoration:underline}
 .lang{display:flex;align-items:center;gap:8px}.lang svg{flex:none}
@@ -58,6 +59,8 @@ b,.n{font-variant-numeric:tabular-nums}
   <button id="vr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 17h-4l-2.6-3a1.9 1.9 0 0 0-2.8 0L8 17H4a1.5 1.5 0 0 1-1.500-1.500v-7A1.5 1.5 0 0 1 4 7z"/></svg><span data-t="vrEnter"></span></button>
   <div class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div id="langs" role="group" data-ta="langLabel"></div></div>
 </header>
+<dialog id="gMenu"><button class="x" aria-label="×">×</button><h2 data-t="gMenuT"></h2><p class="hint" data-t="gKeys"></p><div id="gName"></div><div id="gModes"></div></dialog>
+<dialog id="lb"><button class="x" aria-label="×">×</button><h2 data-t="gBoardT"></h2><div id="lbMine"></div><div class="tabs"><div id="lbMode"></div><div id="lbFrom"></div><div id="lbWhen"></div></div><p class="hint" id="lbNote"></p><ol id="lbList"></ol></dialog>
 <dialog id="vrHint"><h2 data-t="vrT"></h2><p data-t="vrQuest"></p><p data-t="vrHtc"></p><code>mythogenengine.com/demo/splashback/</code><p data-t="vrNote"></p><button id="vrClose" class="main" data-t="vrOk"></button></dialog>
 <div id="app">
 <style>
@@ -120,6 +123,10 @@ b,.n{font-variant-numeric:tabular-nums}
   <div id="lens"><span data-t="lens"></span></div>
   <div class="bar" id="views"><div id="cams"></div></div>
   <div class="bar" id="play"><div id="rates"></div><div><button id="cut" aria-pressed="true" data-t="cut"></button><button id="heat" aria-pressed="false" data-t="heat"></button><button id="ghost" aria-pressed="false" data-t="ghost"></button><button id="wash" data-t="wash"></button></div></div>
+  <div id="gHud" hidden><div><b id="gA"></b><span id="gB"></span></div><i><i id="gBar"></i></i><p id="gC"></p></div>
+  <div id="gCtl"><button id="gAgain" data-t="gAgainT"></button><button id="gFast" aria-pressed="false">4×</button><button id="gQuit" data-t="gQuitT"></button></div>
+  <div id="gPad"><div><button data-k="q">↺</button><button data-k="u">▲</button><button data-k="e">↻</button><button data-k="l">◀</button><button data-k="d">▼</button><button data-k="r">▶</button></div></div>
+  <div id="gCard" hidden></div>
   <div id="tag" hidden></div>
   <p id="err" hidden></p>
 </main>
@@ -133,12 +140,31 @@ dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:8px 0}
 dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 #peak{display:block;width:100%;height:84px;border-radius:8px;background:var(--soft)}
 .big{display:flex;align-items:baseline;gap:6px;margin:0 0 6px}.big b{font-size:28px;line-height:1}
+#gList{list-style:none;margin:0;padding:0}#gList li{border-top:1px solid var(--line);padding:8px 0}#gList b{font-size:20px;margin-right:8px}#gList p{margin:2px 0 0;font-size:13px;color:var(--dim);white-space:pre-line}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 summary{cursor:pointer;font-weight:600;min-height:32px}details p{margin:8px 0}
 @media(max-width:1080px){#app{grid-template-columns:300px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#left{grid-row:1/3}#right{max-height:40vh}}
 @media(max-width:760px){html,body{height:auto}body{display:block}#langs button{padding:4px 10px}#app{display:flex;flex-direction:column;height:auto}#stage{order:-1;position:sticky;top:0;height:54svh;flex:none;z-index:2}#right{order:0}#left{order:1}.panel{overflow:visible;max-height:none!important}#lens{width:112px;border-width:2px}#lens span{display:none}#views{right:132px}.bar button{padding:5px 8px;font-size:13px}#tag{font-size:15px}#map{max-width:380px;margin:auto}button{min-height:44px}.bar button{min-height:36px}}
+
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.btns input{flex:1 1 120px;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:16px}
+#right>.btns button{flex:1}
+#gModes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}#gModes button{text-align:left;padding:12px 14px}#gModes b{display:block;font-size:17px}#gModes span{font-size:13px;font-weight:400}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs>div{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px}.tabs button{border:0;background:none;min-height:36px;padding:4px 10px}.tabs button[aria-pressed=true]{background:var(--deep)}
+.nickRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font-weight:600}.nickRow input{flex:1 1 180px;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:16px}#lbMine{clear:both;background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 12px}#lbMine p{margin:0 0 6px}#lb{width:560px}#lbList{list-style:none;margin:8px 0 0;padding:0;min-height:120px;max-height:52vh;overflow-y:auto}#lbList li{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 2px}#lbList i{font-style:normal;color:var(--dim);text-align:right}#lbList b{display:block;overflow-wrap:anywhere}#lbList span{font-size:13px;color:var(--dim)}#lbList strong{font-size:18px;font-variant-numeric:tabular-nums}
+#gHud,#gCard,#gPad,#gCtl{position:absolute;z-index:2}
+#gHud{top:12px;left:12px;width:min(440px,calc(100% - 24px));background:#16302ff0;color:#fff;border-radius:12px;padding:10px 14px;pointer-events:none}#gHud>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#gHud b{font-size:26px;line-height:1.1}#gHud span{font-size:20px;font-weight:700;color:#ffd45e;font-variant-numeric:tabular-nums}#gHud>i{display:block;height:8px;background:#2f5553;border-radius:4px;margin:7px 0;overflow:hidden}#gBar{display:block;height:100%;background:#ffc93a}#gHud p{margin:0;font-size:14px}
+#gCtl{top:12px;right:12px;display:none;gap:6px}
+#gPad{right:12px;bottom:12px;display:none}#gPad>div{display:grid;grid-template-columns:repeat(3,52px);gap:5px}#gPad button{min-height:52px;padding:0;font-size:19px;background:#fffffff0;touch-action:none;user-select:none;-webkit-user-select:none}
+#gCard{left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 12px 50px #0007}#gCard strong{font-size:40px;line-height:1}#gCard p{margin:8px 0;white-space:pre-line}
+.playing #app{display:block}.playing .panel,.playing #views,.playing #play,.playing #lens{display:none}.playing #stage{height:100%;position:relative}.playing #gCtl{display:flex}.playing #gPad{display:block}.playing #stage>canvas{cursor:crosshair}
+.watching #play{display:flex}.watching #lens{display:block;top:70px}.watching #gPad,.watching #play>div:last-child{display:none}.watching #stage>canvas{cursor:grab}body:not(.watching) #gAgain,body:not(.watching) #gFast{display:none}
+@media(max-width:760px){.playing #app{display:block}.playing #stage{height:calc(100svh - 100px)}.playing #gCtl{top:auto;bottom:12px;left:12px;right:auto}.watching #play{bottom:64px}.watching #lens{top:112px}}
 </style>
 <section class="panel" id="right">
+  <h2 data-t="gTitle"></h2>
+  <p class="hint" data-t="gHint"></p>
+  <div class="btns"><button id="gPlay" class="main" data-t="gPlayT"></button><button id="gBoard" data-t="gBoardT"></button></div>
+  <ol id="gList"></ol>
   <div id="verdict" role="status"><strong id="vHead"></strong><p id="vText"></p></div>
   <canvas id="alpha" data-ta="alphaAria" role="img"></canvas>
   <dl><dt data-t="spot"></dt><dd id="oSpot"></dd><dt data-t="speed"></dt><dd id="oSpeed"></dd><dt data-t="flight"></dt><dd id="oLen"></dd><dt data-t="stream"></dt><dd id="oBreak"></dd></dl>
@@ -166,7 +192,9 @@ const LANGS = { zh: ['zh-Hant', '中文'], en: ['en', 'English'], ja: ['ja', '�
 const TEXT = {
 zh: {
   vrEnter: "進入 VR", vrT: "用 VR 頭盔開啟", vrQuest: "Meta Quest：在頭盔內建的瀏覽器開啟下面的網址，再按「進入 VR」。", vrHtc: "HTC Vive：有線款先在電腦開啟 SteamVR，再用 Chrome 或 Edge 開啟本頁；Vive Focus 等一體機用頭盔內的瀏覽器開啟。", vrNote: "目前這個瀏覽器找不到可用的 VR 頭盔。", vrOk: "知道了",
-  vr: {"me": "自己站", "demo": "看示範", "best": "找最佳位置", "reset": "重設位置", "exit": "離開 VR", "angle": "撞擊角度", "out": "每 100 滴飛出", "helpMe": "手把放在腰前，對準馬桶按扳機，按得越深水壓越大。轉身、移位都用自己的身體。左搖桿移動，右搖桿轉向。", "helpDemo": "用扳機指著馬桶內瞄準。按住側面握把可以捉住假人：移手就移位，轉手腕或推搖桿就轉身。"},
+  gTitle: "計分遊戲", gHint: "1 公升尿，看你能射得多乾淨，或弄得多髒。紀錄留在這一頁，重新整理就清除；上傳後才會進排行榜。", gPlayT: "開始玩", gBoardT: "排行榜", gMenuT: "選擇挑戰", gKeys: "滑鼠或手指瞄準，按住就射。WASD 或方向鍵移位，Q、E 轉身，手機用畫面上的按鈕。", gQuitT: "離開", gAgainT: "重播",
+  game: { about: ["全部射進馬桶，滿分 100。", "手會自己晃。不計入排行榜。", "只有一束光。不計入排行榜。", "弄髒越多格，分數越高。"], rulesD: "1 公升尿，盡量弄髒整間廁所。地板和牆每 10 公分一格，同一格只算一次；座圈、水箱、自己的分數較高。", readyF: "準備，把準星移到馬桶上", holdF: "按住射。快尿完時會變短，要瞄遠一點", holdD: "到處掃，同一格不會重複計分", shakeF: "最後幾滴：準星放在馬桶上方，快速小幅晃動。點一下收工", shakeD: "最後幾滴：用力甩遠一點", area: n => `弄髒 ${n} 格`, watch: "回看", board: "排行榜", close: "關閉", flat: "平面", same: "重播分數相符", differ: "重播分數不符", noRank: "這個玩法不計入排行榜。", ranked: n => `已上榜，第 ${n} 名`, notTop: "已送出，但未進前 100 名。", nameL: "排行榜上的名字", playT: "玩這個挑戰", mine: n => `還沒上傳的最佳成績：${n}`, first: n => `每玩完一局「${n}」，都可以回到這裡上傳。`, name: "暱稱（可不填）", ai: "這是 AI 或程式玩的", send: "上傳排行榜", sending: "上傳中", err: { offline: "排行榜暫時連不上，紀錄仍留在這一頁。", rate: "上傳太頻繁，請一小時後再試。", token: "這一局已過期或已上傳過。", check: "動作紀錄與分數不符，無法上榜。" }, lbClean: "最乾淨", lbDirty: "最髒", aiTab: "AI／程式", month: "本月", all: "歷代", loading: "讀取中", empty: "還沒有人上榜，第一名等你。", tie: "同分時，較快尿完的排前面。所以滿分之後，比的是速度。", tieD: "同分時，較快尿完的排前面。", anon: "無名氏", rules: "1 公升尿，全部射進馬桶。滿分 100，弄髒座圈、水箱、地板或自己都要扣分。尿完還有最後幾滴，要甩手把甩乾淨。", lv: ["標準", "喝醉了", "半夜沒開燈", "破壞挑戰"], start: "開始", again: "再玩一次", menu: "選玩法", back: "返回", quit: "放棄這一局", ready: "準備，把手把放在腰前", hold: "對準再按扳機，按得越深越快", shake: "最後幾滴：對準馬桶，輕輕上下甩", end: "甩夠了就按扳機收工，剩下的會滴在褲子上", settle: "計分中", look: "成績在左邊的板上", drops: "剩", rec: "紀錄（重新整理網頁就清除）", none: "還沒有紀錄", clean: "沒有扣分", best: "最高分", pts: n => `${n} 分`, hug: n => `貼壁 ${n}%`, avg: n => `平均 ${n}°`, press: n => `水壓 ${n}%`, sec: n => `${n} 秒`, cat: { rim: "座圈邊", lid: "掀起的座圈、水箱", floor: "地板、牆、馬桶外側", man: "褲子、鞋子", tail: "最後幾滴" }, tips: { destroy: "髒透了。想再高分：射遠一點，慢慢掃，別停在同一處；座圈和水箱也不要放過。", perfect: "近乎完美！記住這個站位和角度。", water: "大部分射在水面，所以一直濺。改射側壁，讓水貼著瓷面流下去。", rim: "座圈邊扣最多。瞄低一點；快尿完時水壓會變弱，落點會縮近，要跟著往前移。", lid: "射太遠，碰到掀起的座圈。放輕扳機，或把手把再向下壓。", floor: "地板和牆扣最多。先對準再按扳機，快尿完時站近一點。", man: "濺到自己最多。別射座圈和正面的壁，改射同一側的側壁。", tail: "輸在最後幾滴。手把留在馬桶正上方，小幅度上下抖，甩乾淨再收工。" } },
+  vr: {"game": "計分遊戲", "me": "自己站", "demo": "看示範", "best": "找最佳位置", "reset": "重設位置", "exit": "離開 VR", "angle": "撞擊角度", "out": "每 100 滴飛出", "helpMe": "手把放在腰前，對準馬桶按扳機，按得越深水壓越大。轉身、移位都用自己的身體。左搖桿移動，右搖桿轉向。", "helpDemo": "用扳機指著馬桶內瞄準。按住側面握把可以捉住假人：移手就移位，轉手腕或推搖桿就轉身。"},
   title: '站立小便飛濺模擬器', desc: '互動 3D 模擬：站在馬桶前小便，站哪裡、身體轉幾度、瞄準哪一點，尿才濺得最少。即時顯示撞擊角度、斷珠與反彈。',
   site: '程式示範', langLabel: '語言',
   hStand: '站位與轉身', mapAria: '俯視圖：拖人移位，拖圓點轉身，點馬桶內瞄準', ccw: '↺ 逆時針', cw: '順時針 ↻',
@@ -184,7 +212,7 @@ zh: {
   cams: ['斜角', '側面', '俯視', '第一人稱'], rates: ['暫停', '超慢', '慢動作', '實際速度'],
   sl: { body: '轉身（順時針為正）', aim: '瞄左／瞄右', pitch: '瞄高／瞄低', dist: '離馬桶多遠', lat: '站左／站右', tall: '身高', speed: '尿速' },
   bowls: { siphon: ['虹吸式', '水面大、水位高（台灣、美國常見）'], washdown: ['沖落式', '水面小、水位低、壁較斜（香港、歐洲常見）'], rear: ['後置水窩', '水窩偏後，前面一條長斜坡'], wall: ['壁掛式', '離地、短身、水箱入牆'], shelf: ['平台式', '後方有淺平台，水窩在前（德國舊款）'], wide: ['寬口圓盆', '圓身、較淺、水面最寬'] },
-  zone: { front: '前壁', rf: '右前側壁', lf: '左前側壁', right: '右側壁', left: '左側壁', rb: '右後側壁', lb: '左後側壁', back: '後壁', water: '水面', rim: '座圈邊', lid: '掀起的座圈', floor: '地板', shell: '馬桶外側' },
+  zone: { tile: "牆", front: '前壁', rf: '右前側壁', lf: '左前側壁', right: '右側壁', left: '左側壁', rb: '右後側壁', lb: '左後側壁', back: '後壁', water: '水面', rim: '座圈邊', lid: '掀起的座圈', floor: '地板', shell: '馬桶外側' },
   bodyT: d => d ? `${d > 0 ? '順' : '逆'}時針 ${Math.abs(d)}°` : '正面 0°', seated: '坐下',
   broke: n => `${n} cm 後斷珠`, unbroken: '未斷，連續', above: n => `高於水面，離座圈邊還有 ${n} cm`, over: n => `高於水面，超過座圈 ${n} cm`,
   angle: '水柱與表面夾角', onWater: '水面', onWall: '瓷面', within: '淺綠＝30° 以內', rimLine: '座圈邊', tagWater: '射水',
@@ -195,7 +223,9 @@ zh: {
 },
 en: {
   vrEnter: "Enter VR", vrT: "Open it in a VR headset", vrQuest: "Meta Quest: open the address below in the headset’s own browser, then press Enter VR.", vrHtc: "HTC Vive: for wired models, start SteamVR on the PC, then open this page in Chrome or Edge. For standalone models such as Vive Focus, use the browser in the headset.", vrNote: "This browser cannot find a VR headset right now.", vrOk: "Got it",
-  vr: {"me": "Do it yourself", "demo": "Watch the dummy", "best": "Find best spot", "reset": "Reset position", "exit": "Exit VR", "angle": "Impact angle", "out": "Escape per 100", "helpMe": "Hold the controller at your waist, point it at the toilet and squeeze the trigger; squeeze harder for more pressure. Step and turn with your own body. Left stick moves, right stick turns.", "helpDemo": "Point into the bowl and pull the trigger to aim. Hold the side grip to grab the dummy: move your hand to move it, twist your wrist or push the stick to turn it."},
+  gTitle: "Score game", gHint: "One litre: see how clean you can keep it, or how filthy you can make it. Results stay on this page until you reload. Only what you upload goes on the leaderboard.", gPlayT: "Play", gBoardT: "Leaderboard", gMenuT: "Pick a challenge", gKeys: "Aim with the mouse or a finger and hold to pee. Move with WASD or the arrow keys, turn with Q and E, or use the on-screen buttons.", gQuitT: "Leave", gAgainT: "Replay",
+  game: { about: ["Get it all in the toilet. 100 is perfect.", "Your hand sways. Not ranked.", "One beam of light. Not ranked.", "The more squares you soil, the higher the score."], rulesD: "One litre: soil as much of the room as you can. Floor and walls count in 10 cm squares, each only once. The rim, the tank and yourself score more.", readyF: "Get ready, move the aim over the bowl", holdF: "Hold to pee. Near the end it falls short, so aim further", holdD: "Sweep around. A square only counts once", shakeF: "Last drops: keep the aim over the bowl and wiggle quickly. Click to finish", shakeD: "Last drops: fling them as far as you can", area: n => `${n} squares soiled`, watch: "Replay", board: "Leaderboard", close: "Close", flat: "Screen", same: "replay matches the score", differ: "replay does not match the score", noRank: "This mode is not ranked.", ranked: n => `On the board at no. ${n}`, notTop: "Sent, but not in the top 100.", nameL: "Name on the leaderboard", playT: "Play this challenge", mine: n => `Your best round not uploaded yet: ${n}`, first: n => `After each “${n}” round you can upload it here.`, name: "Nickname (optional)", ai: "An AI or a program played this", send: "Upload score", sending: "Uploading", err: { offline: "The leaderboard cannot be reached right now. Your result stays on this page.", rate: "Too many uploads. Try again in an hour.", token: "This round has expired or was already uploaded.", check: "The recorded moves do not match the score, so it cannot be ranked." }, lbClean: "Cleanest", lbDirty: "Filthiest", aiTab: "AI / program", month: "This month", all: "All time", loading: "Loading", empty: "Nobody here yet. First place is open.", tie: "On equal scores the faster round ranks higher, so after a perfect score it is a race.", tieD: "On equal scores the faster round ranks higher.", anon: "Anonymous", rules: "One litre, all of it into the toilet. You start at 100 and lose points for wetting the rim, the tank, the floor or yourself. The last drops must be shaken off with the controller.", lv: ["Standard", "Drunk", "Lights out", "Wreck it"], start: "Start", again: "Play again", menu: "Change mode", back: "Back", quit: "Give up this round", ready: "Get ready, controller at your waist", hold: "Aim, then squeeze. Harder is faster", shake: "Last drops: aim at the bowl and shake gently up and down", end: "Pull the trigger to finish. Whatever is left drips on your trousers", settle: "Adding up", look: "Your result is on the board to the left", drops: "Left:", rec: "Results (cleared when the page reloads)", none: "No results yet", clean: "Nothing lost", best: "best", pts: n => `${n} pts`, hug: n => `${n}% along the wall`, avg: n => `${n}° average`, press: n => `${n}% pressure`, sec: n => `${n} s`, cat: { rim: "Rim", lid: "Raised seat, tank", floor: "Floor, wall, outside of bowl", man: "Trousers, shoes", tail: "Last drops" }, tips: { destroy: "Thoroughly soiled. To score higher, aim far, sweep slowly and never stay on one spot. The rim and the tank count extra.", perfect: "Close to perfect! Remember this position and angle.", water: "Most of it hit the water, so it kept splashing. Aim at a side wall and let it run down the ceramic.", rim: "The rim cost you most. Aim lower, and as the pressure fades the stream falls short, so follow it forward.", lid: "Too far: you hit the raised seat. Ease off the trigger or point the controller lower.", floor: "The floor and wall cost you most. Aim before you squeeze, and step closer near the end.", man: "You splashed yourself most. Avoid the rim and walls that face you; aim at the side wall on your own side.", tail: "The last drops cost you. Keep the controller right above the bowl, shake in small up and down moves, and finish only when it is empty." } },
+  vr: {"game": "Score game", "me": "Do it yourself", "demo": "Watch the dummy", "best": "Find best spot", "reset": "Reset position", "exit": "Exit VR", "angle": "Impact angle", "out": "Escape per 100", "helpMe": "Hold the controller at your waist, point it at the toilet and squeeze the trigger; squeeze harder for more pressure. Step and turn with your own body. Left stick moves, right stick turns.", "helpDemo": "Point into the bowl and pull the trigger to aim. Hold the side grip to grab the dummy: move your hand to move it, twist your wrist or push the stick to turn it."},
   title: 'Standing Pee Splashback Simulator', desc: 'Interactive 3D simulation of peeing standing up: where to stand, how far to turn and what to aim at for the least splashback. Shows impact angle, stream breakup and rebound live.',
   site: 'Demos', langLabel: 'Language',
   hStand: 'Where you stand', mapAria: 'Top view: drag the person to move, drag the dot to turn, click inside the bowl to aim', ccw: '↺ Turn left', cw: 'Turn right ↻',
@@ -213,7 +243,7 @@ en: {
   cams: ['Angled', 'Side', 'Top', 'POV'], rates: ['Pause', 'Very slow', 'Slow', 'Real time'],
   sl: { body: 'Turn body (+ is right)', aim: 'Aim left / right', pitch: 'Aim up / down', dist: 'Distance from bowl', lat: 'Stand left / right', tall: 'Height', speed: 'Stream speed' },
   bowls: { siphon: ['Siphonic', 'Large, high water surface (common in Taiwan and the US)'], washdown: ['Washdown', 'Small, low water surface and sloped walls (common in Hong Kong and Europe)'], rear: ['Rear sump', 'Water sits at the back, with a long slope in front'], wall: ['Wall-hung', 'Off the floor, short, tank hidden in the wall'], shelf: ['Shelf', 'Shallow shelf at the back, water in front (older German style)'], wide: ['Wide round', 'Round and shallow, with the widest water surface'] },
-  zone: { front: 'Front wall', rf: 'Front right wall', lf: 'Front left wall', right: 'Right wall', left: 'Left wall', rb: 'Back right wall', lb: 'Back left wall', back: 'Back wall', water: 'Water', rim: 'Rim', lid: 'Raised seat', floor: 'Floor', shell: 'Outside of bowl' },
+  zone: { tile: "Wall", front: 'Front wall', rf: 'Front right wall', lf: 'Front left wall', right: 'Right wall', left: 'Left wall', rb: 'Back right wall', lb: 'Back left wall', back: 'Back wall', water: 'Water', rim: 'Rim', lid: 'Raised seat', floor: 'Floor', shell: 'Outside of bowl' },
   bodyT: d => d ? `${Math.abs(d)}° ${d > 0 ? 'right' : 'left'}` : 'Straight 0°', seated: 'Sitting',
   broke: n => `Drops after ${n} cm`, unbroken: 'Unbroken', above: n => `above the water, ${n} cm below the rim`, over: n => `above the water, ${n} cm over the rim`,
   angle: 'stream to surface', onWater: 'Water', onWall: 'Ceramic', within: 'Pale green: under 30°', rimLine: 'Rim', tagWater: 'Water',
@@ -224,7 +254,9 @@ en: {
 },
 ja: {
   vrEnter: "VR で見る", vrT: "VR ヘッドセットで開く", vrQuest: "Meta Quest：ヘッドセット内蔵のブラウザで下のアドレスを開き、「VR で見る」を押してください。", vrHtc: "HTC Vive：有線モデルは PC で SteamVR を起動してから、Chrome か Edge でこのページを開きます。Vive Focus などの一体型は、ヘッドセット内のブラウザで開いてください。", vrNote: "今のブラウザでは、使える VR ヘッドセットが見つかりません。", vrOk: "閉じる",
-  vr: {"me": "自分で立つ", "demo": "見本を見る", "best": "最適な位置", "reset": "位置を戻す", "exit": "VR を終了", "angle": "衝突角度", "out": "100滴中 外へ", "helpMe": "コントローラーを腰の前で構え、便器に向けてトリガーを引きます。深く引くほど勢いが増します。移動と向きは自分の体で。左スティックで移動、右スティックで回転。", "helpDemo": "便器の中を指してトリガーで狙います。側面のグリップを握ると人形をつかめます。手を動かすと移動、手首をひねるかスティックを倒すと回転します。"},
+  gTitle: "採点ゲーム", gHint: "1 リットルの尿で、どれだけきれいに、またはどれだけ汚くできるかを競います。記録はこのページに残り、再読み込みで消えます。アップロードした分だけランキングに載ります。", gPlayT: "遊ぶ", gBoardT: "ランキング", gMenuT: "チャレンジを選ぶ", gKeys: "マウスか指で狙い、押し続けると出ます。移動は WASD か矢印キー、回転は Q と E。スマホは画面のボタンで。", gQuitT: "やめる", gAgainT: "もう一度再生",
+  game: { about: ["すべて便器に入れる。満点は 100。", "手が勝手に揺れる。ランキング対象外。", "明かりは一筋だけ。ランキング対象外。", "汚したマスが多いほど高得点。"], rulesD: "1 リットルの尿で、部屋をできるだけ汚します。床と壁は 10 cm ごとに 1 マスで、同じマスは 1 回だけ。ふち、タンク、自分は高得点です。", readyF: "準備。照準を便器の上へ", holdF: "押し続けて出す。終わりぎわは手前に落ちるので遠くを狙う", holdD: "あちこちに振る。同じマスは 1 回だけ", shakeF: "最後の数滴：照準を便器の上に置き、小さく素早く振る。クリックで終了", shakeD: "最後の数滴：思いきり遠くへ飛ばす", area: n => `${n} マス汚した`, watch: "リプレイ", board: "ランキング", close: "閉じる", flat: "画面", same: "再生結果とスコアが一致", differ: "再生結果とスコアが不一致", noRank: "このモードはランキング対象外です。", ranked: n => `${n} 位に入りました`, notTop: "送信しましたが、100 位以内には入りませんでした。", nameL: "ランキングに載せる名前", playT: "このチャレンジで遊ぶ", mine: n => `未送信の自己ベスト：${n}`, first: n => `「${n}」を 1 回終えるたびに、ここから送信できます。`, name: "ニックネーム（任意）", ai: "AI またはプログラムが遊んだ記録", send: "ランキングに送る", sending: "送信中", err: { offline: "ランキングに接続できません。記録はこのページに残っています。", rate: "送信が多すぎます。1 時間後にもう一度お試しください。", token: "このゲームは期限切れか、送信済みです。", check: "動きの記録とスコアが合わないため、登録できません。" }, lbClean: "きれい", lbDirty: "汚い", aiTab: "AI・プログラム", month: "今月", all: "歴代", loading: "読み込み中", empty: "まだ誰もいません。1 位が空いています。", tie: "同点なら、早く終えた方が上位です。満点の先は速さの勝負です。", tieD: "同点なら、早く終えた方が上位です。", anon: "名無し", rules: "1 リットルの尿をすべて便器に入れます。満点は 100 点。ふち、タンク、床、自分を汚すと減点です。最後の数滴は、コントローラーを振って切りましょう。", lv: ["標準", "酔っぱらい", "夜中の消灯", "汚しチャレンジ"], start: "スタート", again: "もう一度", menu: "モード選択", back: "戻る", quit: "このゲームをやめる", ready: "準備。コントローラーを腰の前に", hold: "狙ってからトリガー。深く引くほど速い", shake: "最後の数滴：便器に向けて軽く上下に振る", end: "トリガーで終了。残りはズボンに垂れます", settle: "採点中", look: "結果は左のボードに", drops: "残り", rec: "記録（ページの再読み込みで消えます）", none: "まだ記録がありません", clean: "減点なし", best: "最高点", pts: n => `${n} 点`, hug: n => `壁沿い ${n}%`, avg: n => `平均 ${n}°`, press: n => `水圧 ${n}%`, sec: n => `${n} 秒`, cat: { rim: "便器のふち", lid: "上げた便座・タンク", floor: "床・壁・便器の外側", man: "ズボン・靴", tail: "最後の数滴" }, tips: { destroy: "見事に汚れました。さらに伸ばすには、遠くを狙い、ゆっくり振り、同じ場所に留まらないこと。ふちとタンクも高得点です。", perfect: "ほぼ完璧です！この立ち位置と角度を覚えておきましょう。", water: "ほとんどが水面に当たり、はね続けました。横の壁を狙い、陶器に沿って流しましょう。", rim: "ふちでの減点が最多です。もう少し下を狙い、終わりぎわは勢いが落ちて手前に落ちるので、前に寄せましょう。", lid: "飛びすぎて、上げた便座に当たりました。トリガーをゆるめるか、コントローラーを下に向けましょう。", floor: "床と壁での減点が最多です。狙ってからトリガーを引き、終わりぎわは近づきましょう。", man: "自分へのはねが最多です。ふちや正面の壁を避け、自分と同じ側の横の壁を狙いましょう。", tail: "最後の数滴で減点されました。便器の真上で小さく上下に振り、切れてから終えましょう。" } },
+  vr: {"game": "採点ゲーム", "me": "自分で立つ", "demo": "見本を見る", "best": "最適な位置", "reset": "位置を戻す", "exit": "VR を終了", "angle": "衝突角度", "out": "100滴中 外へ", "helpMe": "コントローラーを腰の前で構え、便器に向けてトリガーを引きます。深く引くほど勢いが増します。移動と向きは自分の体で。左スティックで移動、右スティックで回転。", "helpDemo": "便器の中を指してトリガーで狙います。側面のグリップを握ると人形をつかめます。手を動かすと移動、手首をひねるかスティックを倒すと回転します。"},
   title: '立って用を足すときの尿はねシミュレーター', desc: '立って小用を足すとき、どこに立ち、体を何度回し、どこを狙えば尿はねが一番少ないかを試せる 3D シミュレーター。衝突角度、水滴化、はね返りをリアルタイムで表示します。',
   site: 'デモ', langLabel: '言語',
   hStand: '立ち位置と体の向き', mapAria: '上から見た図：人をドラッグして移動、丸をドラッグして回転、便器の中をクリックして狙う', ccw: '↺ 左回り', cw: '右回り ↻',
@@ -242,7 +274,7 @@ ja: {
   cams: ['斜め', '横', '真上', '本人視点'], rates: ['停止', '超スロー', 'スロー', '実速度'],
   sl: { body: '体の回転（右回りが＋）', aim: '狙い 左／右', pitch: '狙い 上／下', dist: '便器からの距離', lat: '立ち位置 左／右', tall: '身長', speed: '尿の速さ' },
   bowls: { siphon: ['サイホン式', '水面が広く水位が高い（台湾・米国に多い）'], washdown: ['洗い落とし式', '水面が小さく水位が低い、壁は斜め（香港・欧州に多い）'], rear: ['水たまり後方', '水たまりが奥にあり、手前は長い斜面'], wall: ['壁掛け式', '床から浮いた短い形、タンクは壁の中'], shelf: ['棚つき', '奥に浅い棚、水たまりは手前（ドイツの旧型）'], wide: ['広口の丸型', '丸くて浅く、水面が一番広い'] },
-  zone: { front: '手前の壁', rf: '右手前の壁', lf: '左手前の壁', right: '右の壁', left: '左の壁', rb: '右奥の壁', lb: '左奥の壁', back: '奥の壁', water: '水面', rim: '便器のふち', lid: '上げた便座', floor: '床', shell: '便器の外側' },
+  zone: { tile: "壁", front: '手前の壁', rf: '右手前の壁', lf: '左手前の壁', right: '右の壁', left: '左の壁', rb: '右奥の壁', lb: '左奥の壁', back: '奥の壁', water: '水面', rim: '便器のふち', lid: '上げた便座', floor: '床', shell: '便器の外側' },
   bodyT: d => d ? `${d > 0 ? '右' : '左'}回り ${Math.abs(d)}°` : '正面 0°', seated: '着座',
   broke: n => `${n} cm で水滴に`, unbroken: '途切れず連続', above: n => `水面からの高さ。ふちまであと ${n} cm`, over: n => `水面からの高さ。ふちを ${n} cm 超過`,
   angle: '尿と表面の角度', onWater: '水面', onWall: '陶器', within: '薄緑＝30°以内', rimLine: 'ふち', tagWater: '水面',
@@ -253,7 +285,9 @@ ja: {
 },
 ko: {
   vrEnter: "VR로 보기", vrT: "VR 헤드셋으로 열기", vrQuest: "Meta Quest: 헤드셋에 있는 브라우저에서 아래 주소를 열고 \"VR로 보기\"를 누르세요.", vrHtc: "HTC Vive: 유선 모델은 PC에서 SteamVR을 켠 뒤 Chrome이나 Edge로 이 페이지를 여세요. Vive Focus 같은 독립형은 헤드셋 안의 브라우저로 여세요.", vrNote: "지금 이 브라우저에서는 사용할 수 있는 VR 헤드셋을 찾지 못했습니다.", vrOk: "확인",
-  vr: {"me": "직접 서기", "demo": "시범 보기", "best": "최적 위치", "reset": "위치 초기화", "exit": "VR 종료", "angle": "충돌 각도", "out": "100방울당 밖으로", "helpMe": "컨트롤러를 허리 앞에 들고 변기를 향해 트리거를 당기세요. 깊이 당길수록 세집니다. 이동과 회전은 직접 몸으로 하세요. 왼쪽 스틱은 이동, 오른쪽 스틱은 회전입니다.", "helpDemo": "변기 안을 가리키고 트리거로 조준하세요. 옆 그립을 쥐면 인형을 잡습니다. 손을 움직이면 이동하고, 손목을 돌리거나 스틱을 밀면 회전합니다."},
+  gTitle: "점수 게임", gHint: "소변 1리터로 얼마나 깨끗하게, 또는 얼마나 더럽게 할 수 있는지 겨룹니다. 기록은 이 페이지에 남고 새로 고치면 지워집니다. 올린 기록만 순위표에 오릅니다.", gPlayT: "게임하기", gBoardT: "순위표", gMenuT: "도전 고르기", gKeys: "마우스나 손가락으로 조준하고 누르고 있으면 나옵니다. 이동은 WASD나 방향키, 회전은 Q와 E, 휴대폰은 화면 버튼을 쓰세요.", gQuitT: "나가기", gAgainT: "다시 재생",
+  game: { about: ["전부 변기에 넣기. 만점은 100점.", "손이 저절로 흔들립니다. 순위 제외.", "빛은 한 줄기뿐. 순위 제외.", "더럽힌 칸이 많을수록 높은 점수."], rulesD: "소변 1리터로 방을 최대한 더럽히세요. 바닥과 벽은 10cm마다 한 칸이고 같은 칸은 한 번만 셉니다. 테두리, 물탱크, 자신은 점수가 더 높습니다.", readyF: "준비, 조준점을 변기 위로", holdF: "누르고 있으면 나옵니다. 끝날 때는 짧아지니 더 멀리 조준", holdD: "여기저기 휘두르기. 같은 칸은 한 번만", shakeF: "마지막 몇 방울: 조준점을 변기 위에 두고 빠르게 살짝 흔들기. 클릭하면 끝", shakeD: "마지막 몇 방울: 최대한 멀리 뿌리기", area: n => `${n}칸 더럽힘`, watch: "다시 보기", board: "순위표", close: "닫기", flat: "화면", same: "재생 결과와 점수 일치", differ: "재생 결과와 점수 불일치", noRank: "이 모드는 순위에 들어가지 않습니다.", ranked: n => `${n}위에 올랐습니다`, notTop: "보냈지만 100위 안에 들지 못했습니다.", nameL: "순위표에 표시할 이름", playT: "이 도전 하기", mine: n => `아직 올리지 않은 최고 기록: ${n}`, first: n => `“${n}” 한 판이 끝날 때마다 여기서 올릴 수 있습니다.`, name: "별명 (선택)", ai: "AI나 프로그램이 한 기록", send: "순위표에 올리기", sending: "올리는 중", err: { offline: "지금은 순위표에 연결할 수 없습니다. 기록은 이 페이지에 남아 있습니다.", rate: "너무 자주 올렸습니다. 한 시간 뒤에 다시 해 보세요.", token: "이 판은 만료됐거나 이미 올렸습니다.", check: "동작 기록과 점수가 맞지 않아 올릴 수 없습니다." }, lbClean: "가장 깨끗함", lbDirty: "가장 더러움", aiTab: "AI / 프로그램", month: "이번 달", all: "역대", loading: "불러오는 중", empty: "아직 아무도 없습니다. 1위 자리가 비어 있습니다.", tie: "점수가 같으면 더 빨리 끝낸 쪽이 위입니다. 만점 다음은 속도 싸움입니다.", tieD: "점수가 같으면 더 빨리 끝낸 쪽이 위입니다.", anon: "이름 없음", rules: "소변 1리터를 모두 변기에 넣으세요. 만점은 100점이고, 테두리, 물탱크, 바닥, 자신을 더럽히면 감점됩니다. 마지막 몇 방울은 컨트롤러를 흔들어 털어야 합니다.", lv: ["기본", "술 취함", "한밤중 불 꺼짐", "더럽히기"], start: "시작", again: "다시 하기", menu: "모드 선택", back: "뒤로", quit: "이번 판 포기", ready: "준비, 컨트롤러를 허리 앞에", hold: "조준한 뒤 트리거. 깊이 당길수록 빠름", shake: "마지막 몇 방울: 변기를 향해 위아래로 살살 흔들기", end: "트리거로 끝내기. 남은 것은 바지에 떨어집니다", settle: "점수 계산 중", look: "결과는 왼쪽 판에", drops: "남음", rec: "기록 (페이지를 새로 고치면 지워짐)", none: "아직 기록이 없습니다", clean: "감점 없음", best: "최고점", pts: n => `${n}점`, hug: n => `벽 타기 ${n}%`, avg: n => `평균 ${n}°`, press: n => `수압 ${n}%`, sec: n => `${n}초`, cat: { rim: "변기 테두리", lid: "올린 시트, 물탱크", floor: "바닥, 벽, 변기 바깥쪽", man: "바지, 신발", tail: "마지막 몇 방울" }, tips: { destroy: "제대로 더럽혔습니다. 점수를 더 높이려면 멀리 조준하고 천천히 휘두르며 한곳에 머물지 마세요. 테두리와 물탱크는 추가 점수입니다.", perfect: "거의 완벽합니다! 이 위치와 각도를 기억하세요.", water: "대부분 수면에 맞아 계속 튀었습니다. 옆벽을 조준해 도기를 타고 흐르게 하세요.", rim: "테두리 감점이 가장 큽니다. 더 아래를 조준하고, 끝날 때는 물줄기가 짧아지니 앞으로 따라가세요.", lid: "너무 멀리 나가 올린 시트에 맞았습니다. 트리거를 살살 당기거나 컨트롤러를 더 아래로 향하세요.", floor: "바닥과 벽 감점이 가장 큽니다. 조준한 뒤 트리거를 당기고, 끝날 때는 더 가까이 서세요.", man: "자신에게 가장 많이 튀었습니다. 테두리와 정면 벽을 피하고 같은 쪽 옆벽을 조준하세요.", tail: "마지막 몇 방울에서 감점됐습니다. 변기 바로 위에서 위아래로 작게 흔들고, 다 털고 끝내세요." } },
+  vr: {"game": "점수 게임", "me": "직접 서기", "demo": "시범 보기", "best": "최적 위치", "reset": "위치 초기화", "exit": "VR 종료", "angle": "충돌 각도", "out": "100방울당 밖으로", "helpMe": "컨트롤러를 허리 앞에 들고 변기를 향해 트리거를 당기세요. 깊이 당길수록 세집니다. 이동과 회전은 직접 몸으로 하세요. 왼쪽 스틱은 이동, 오른쪽 스틱은 회전입니다.", "helpDemo": "변기 안을 가리키고 트리거로 조준하세요. 옆 그립을 쥐면 인형을 잡습니다. 손을 움직이면 이동하고, 손목을 돌리거나 스틱을 밀면 회전합니다."},
   title: '서서 소변 볼 때 튐 시뮬레이터', desc: '서서 소변을 볼 때 어디에 서고, 몸을 몇 도 돌리고, 어디를 조준해야 가장 적게 튀는지 시험해 보는 3D 시뮬레이터. 충돌 각도, 물방울 분리, 튐을 실시간으로 보여 줍니다.',
   site: '데모', langLabel: '언어',
   hStand: '서는 위치와 몸 방향', mapAria: '위에서 본 그림: 사람을 끌어 이동, 점을 끌어 회전, 변기 안을 눌러 조준', ccw: '↺ 반시계', cw: '시계 ↻',
@@ -271,7 +305,7 @@ ko: {
   cams: ['비스듬히', '옆', '위', '1인칭'], rates: ['정지', '초저속', '느리게', '실제 속도'],
   sl: { body: '몸 돌리기 (시계 방향 +)', aim: '조준 왼쪽 / 오른쪽', pitch: '조준 위 / 아래', dist: '변기와의 거리', lat: '서는 위치 왼쪽 / 오른쪽', tall: '키', speed: '소변 속도' },
   bowls: { siphon: ['사이펀식', '수면이 넓고 수위가 높음 (대만, 미국에 흔함)'], washdown: ['세락식', '수면이 작고 수위가 낮으며 벽이 비스듬함 (홍콩, 유럽에 흔함)'], rear: ['뒤쪽 물고임', '물이 뒤쪽에 고이고 앞쪽은 긴 경사'], wall: ['벽걸이식', '바닥에서 떠 있는 짧은 형태, 물탱크는 벽 속'], shelf: ['선반식', '뒤쪽에 얕은 선반, 물은 앞쪽 (독일 구형)'], wide: ['넓은 원형', '둥글고 얕으며 수면이 가장 넓음'] },
-  zone: { front: '앞쪽 벽', rf: '오른쪽 앞 벽', lf: '왼쪽 앞 벽', right: '오른쪽 벽', left: '왼쪽 벽', rb: '오른쪽 뒤 벽', lb: '왼쪽 뒤 벽', back: '뒤쪽 벽', water: '수면', rim: '변기 테두리', lid: '올린 시트', floor: '바닥', shell: '변기 바깥쪽' },
+  zone: { tile: "벽", front: '앞쪽 벽', rf: '오른쪽 앞 벽', lf: '왼쪽 앞 벽', right: '오른쪽 벽', left: '왼쪽 벽', rb: '오른쪽 뒤 벽', lb: '왼쪽 뒤 벽', back: '뒤쪽 벽', water: '수면', rim: '변기 테두리', lid: '올린 시트', floor: '바닥', shell: '변기 바깥쪽' },
   bodyT: d => d ? `${d > 0 ? '시계' : '반시계'} ${Math.abs(d)}°` : '정면 0°', seated: '앉음',
   broke: n => `${n}cm 뒤 물방울로`, unbroken: '끊기지 않음', above: n => `수면 기준, 테두리까지 ${n}cm 남음`, over: n => `수면 기준, 테두리보다 ${n}cm 높음`,
   angle: '물줄기와 표면 사이 각도', onWater: '수면', onWall: '도기', within: '연두색 = 30° 이내', rimLine: '테두리', tagWater: '수면',
@@ -402,6 +436,7 @@ function outerDims(d, y) {
   return { a: lerp(.112, A, u), f: lerp(.115, F, u), b: B + .172, nf: 2.2, nb: 3.4 };
 }
 const inPlan = (x, z, o) => { const n = z >= 0 ? o.nf : o.nb; return Math.pow(Math.abs(x) / o.a, n) + Math.pow(Math.abs(z) / (z >= 0 ? o.f : o.b), n) < 1; };
+const BACK_WALL = -.425, SIDE = 2.1, FRONT = 2.9;   // 四幅牆
 const lidZ = d => -(d.top.b + RIM_W) + .012;    // 掀起咗嘅座圈正面
 
 /* 一步飛行有冇撞到嘢。回傳 {type, x,y,z, n, phi, h} 或 null */
@@ -410,6 +445,9 @@ function hitTest(d, a, b, seated) {
   const inside = p => p.y < d.rimY && bowlLocate(d, p.x, p.y, p.z).rho < 1;
   const zl = lidZ(d);
   if (a.z > zl && b.z <= zl && Math.abs(b.x) < .19 && b.y > d.rimY && b.y < d.rimY + .47) { const p = at((a.z - zl) / (a.z - b.z)); return { type: 'lid', ...p, n: { x: 0, y: 0, z: 1 } }; }
+  if (b.z <= BACK_WALL && a.z > BACK_WALL && b.y > 0) { const p = at((a.z - BACK_WALL) / (a.z - b.z)); return { type: 'tile', ...p, n: { x: 0, y: 0, z: 1 } }; }
+  if (b.y > 0 && Math.abs(b.x) >= SIDE && Math.abs(a.x) < SIDE) { const p = at((SIDE - Math.abs(a.x)) / (Math.abs(b.x) - Math.abs(a.x))); return { type: 'tile', ...p, n: { x: -Math.sign(b.x), y: 0, z: 0 } }; }
+  if (b.y > 0 && b.z >= FRONT && a.z < FRONT) { const p = at((FRONT - a.z) / (b.z - a.z)); return { type: 'tile', ...p, n: { x: 0, y: 0, z: -1 } }; }
   if (a.y >= d.rimY && b.y < d.rimY) {
     const t = (a.y - d.rimY) / (a.y - b.y), p = at(t);
     if (bowlLocate(d, p.x, d.rimY - 1e-5, p.z).rho >= 1) {
@@ -582,7 +620,8 @@ const floorTex = tiles(4, [165, 8, 74], '#8f9f9b', 5); floorTex.repeat.set(7, 7)
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 8.4), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .5, envMapIntensity: .5 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 const wallTex = tiles(4, [176, 32, 38], '#7fa19d', 5); wallTex.repeat.set(12, 5);
 const WALL_Z = -.425, wallM = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 3), new THREE.MeshStandardMaterial({ map: wallTex, roughness: .28, envMapIntensity: .6 })); wallM.position.set(0, 1.5, WALL_Z); wallM.receiveShadow = true; scene.add(wallM);
-for (const s of [-1, 1]) { const w = new THREE.Mesh(wallM.geometry, wallM.material); w.rotation.y = -s * Math.PI / 2; w.position.set(s * 2.1, 1.5, 3.6 + WALL_Z); scene.add(w); }
+const sideWalls = [];
+for (const s of [-1, 1]) { const w = new THREE.Mesh(wallM.geometry, wallM.material); sideWalls.push(w); w.rotation.y = -s * Math.PI / 2; w.position.set(s * 2.1, 1.5, 3.6 + WALL_Z); scene.add(w); }
 
 /* ============================================================
    4. 馬桶
@@ -779,17 +818,20 @@ function stepWater(dt) {
   const f = Math.exp(-3.2 * dt); for (let n = 0; n < WN * WN; n++) { wu[n] *= f; wh[n] = clamp(wh[n] + wu[n] * dt, -.016, .016); }
 }
 function drop(x, y, z, vx, vy, vz, r, kind) { const i = di; di = (di + 1) % MAXD; dp[i * 3] = x; dp[i * 3 + 1] = y; dp[i * 3 + 2] = z; dv[i * 3] = vx; dv[i * 3 + 1] = vy; dv[i * 3 + 2] = vz; da[i] = 0; dr[i] = r; dk[i] = kind; de[i] = epoch; }
-const rnd = (a, b) => a + Math.random() * (b - a);
+let rand = Math.random;                         // 計分嗰局會換做有種子嘅隨機數，回看先啱
+const rnd = (a, b) => a + rand() * (b - a);
 
+const GM = { on: false };                        // 計分遊戲（第 12 節）；唔玩嗰陣乜都唔記
+const volume = r => 4.18879 * r * r * r * 1e6;   // 半徑（米）→ 毫升
 function splash(H, v, broken) {
-  const U = Math.hypot(v.x, v.y, v.z), al = angleTo(v, H.n), n = H.n, c = splashCount(H.type, al, broken), N = Math.floor(c + Math.random());
+  const U = Math.hypot(v.x, v.y, v.z), al = angleTo(v, H.n), n = H.n, c = splashCount(H.type, al, broken), N = Math.floor(c + rand());
   const vn = Math.abs(v.x * n.x + v.y * n.y + v.z * n.z), tx = v.x + n.x * vn, ty = v.y + n.y * vn, tz = v.z + n.z * vn;
-  count.drops++; count.all += N;
+  count.drops++; count.all += N; if (GM.on) ledger(H.type, DROP_ML, false, al, H);
   if (H.type === 'water') {
     poke(H.x, H.z, .75); waterTint = Math.min(1, waterTint + .0011);
     crowns.push({ x: H.x, y: H.y, z: H.z, n, t: 0, s: 1, k: 2, tilt: [v.x / U * .5, 0, v.z / U * .5] });
     for (let i = 0; i < N; i++) {
-      const a = rnd(0, TAU), jetUp = Math.random() < .18, e = (jetUp ? rnd(74, 88) : rnd(50, 80)) * RAD, s = U * (jetUp ? rnd(.42, .72) : rnd(.18, .50));
+      const a = rnd(0, TAU), jetUp = rand() < .18, e = (jetUp ? rnd(74, 88) : rnd(50, 80)) * RAD, s = U * (jetUp ? rnd(.42, .72) : rnd(.18, .50));
       drop(H.x + Math.cos(a) * .006, H.y + .004, H.z + Math.sin(a) * .006, Math.cos(a) * Math.cos(e) * s + v.x * .08, Math.sin(e) * s, Math.sin(a) * Math.cos(e) * s + v.z * .08, rnd(.0006, .0017), 2);
     }
     return;
@@ -802,16 +844,16 @@ function splash(H, v, broken) {
     drop(H.x + n.x * .004, H.y + n.y * .004, H.z + n.z * .004, tx * f + (tx / vt * ca + ex * sa) * q + n.x * k, ty * f + (ty / vt * ca + ey * sa) * q + n.y * k, tz * f + (tz / vt * ca + ez * sa) * q + n.z * k, rnd(.0005, .0015), 1);
   }
   if (H.type === 'wall') { for (let i = 0; i < 2; i++) { const s = rnd(-.22, .22) * (vn + .5), f = rnd(.35, .7); film.push({ x: H.x, y: H.y, z: H.z, vx: tx * f + ex * s, vy: ty * f + ey * s, vz: tz * f + ez * s, t: 0, phi: H.phi, h: H.h }); } if (film.length > 260) film.splice(0, film.length - 260); }
-  else { count[H.type === 'rim' ? 'rim' : H.type === 'lid' ? 'lid' : 'floor']++; stain(H.x, H.y, H.z, n, .006); }
+  else { count[H.type === 'rim' ? 'rim' : H.type === 'lid' ? 'lid' : 'floor']++; stain(H.x, H.y, H.z, n, GM.on ? .012 : .006); }
 }
 function land(H, r) {
   if (H.type === 'wall') { const u = H.phi / TAU * FW, w = H.h * FH; splat(u, w, .35, 1); return; }
   if (H.type === 'water') { poke(H.x, H.z, .10, 1); return; }
-  count[H.type === 'rim' ? 'rim' : H.type === 'lid' ? 'lid' : 'floor']++; stain(H.x, H.y, H.z, H.n, r * 2.6);
+  count[H.type === 'rim' ? 'rim' : H.type === 'lid' ? 'lid' : 'floor']++; if (GM.on) ledger(H.type, volume(r), r > .0025, null, H); if (!GM.on || r > .0011) stain(H.x, H.y, H.z, H.n, r * 2.6);
 }
 function splat(u, w, a, r) { const R = Math.ceil(r * 2); for (let j = -R; j <= R; j++) { const y = Math.round(w) + j; if (y < 0 || y >= FH) continue; for (let i = -R; i <= R; i++) { const x = ((Math.round(u) + i) % FW + FW) % FW, k = y * FW + x; filmA[k] = Math.min(1, filmA[k] + a * Math.exp(-(i * i + j * j) / (r * r))); } } }
 
-const stainMax = 900, stainM = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 12), new THREE.MeshStandardMaterial({ color: hx(0xe0a412), roughness: .15, transparent: true, opacity: .85, depthWrite: false, side: THREE.DoubleSide }), stainMax); stainM.count = 0; stainM.frustumCulled = false; scene.add(stainM);
+const stainMax = 4000, stainM = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 12), new THREE.MeshStandardMaterial({ color: hx(0xe0a412), roughness: .15, transparent: true, opacity: .85, depthWrite: false, side: THREE.DoubleSide }), stainMax); stainM.count = 0; stainM.frustumCulled = false; scene.add(stainM);
 let si = 0; const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), ZA = new THREE.Vector3(0, 0, 1), YA = new THREE.Vector3(0, 1, 0);
 function stain(x, y, z, n, r) { V1.set(n.x, n.y, n.z); Q4.setFromUnitVectors(ZA, V1); M4.compose(V2.set(x + n.x * .0015, y + n.y * .0015, z + n.z * .0015), Q4, V3.set(r, r, r)); stainM.setMatrixAt(si, M4); si = (si + 1) % stainMax; stainM.count = Math.max(stainM.count, si); stainM.instanceMatrix.needsUpdate = true; }
 
@@ -820,11 +862,12 @@ function step(dt) {
   simT += dt;
   // 出口噴出：每段波長 4.5 倍水柱直徑，分 SUB 份
   const sp = nowSpeed(), O = nozzle(S, D), v = launch({ ...S, speed: sp }), rate = Math.max(sp, .5) / (JET_R * 9) * SUB;
-  phase += dt * rate; let nE = Math.floor(phase); phase -= nE; if (S.free && sp < .1) nE = 0; const tb = breakLen(sp) / Math.max(sp, .4);
-  for (let i = 0; i < nE; i++) jet.push({ ox: O.x, oy: O.y, oz: O.z, vx: v.x, vy: v.y, vz: v.z, t: dt * (1 - (i + 1) / nE), k: seq++ % SUB, tb: tb * rnd(.9, 1.1), x: O.x, y: O.y, z: O.z, dead: false, e: epoch });
+  phase += dt * rate; let nE = Math.floor(phase); phase -= nE; if (S.free && (sp < .1 || (GM.on && GM.ml <= 0))) nE = 0; const tb = breakLen(sp) / Math.max(sp, .4);
+  for (let i = 0; i < nE; i++) { const k = seq++ % SUB; if (GM.on && k === 0) GM.ml = Math.max(0, GM.ml - DROP_ML); jet.push({ ox: O.x, oy: O.y, oz: O.z, vx: v.x, vy: v.y, vz: v.z, t: dt * (1 - (i + 1) / nE), k, tb: tb * rnd(.9, 1.1), x: O.x, y: O.y, z: O.z, dead: false, e: epoch }); }
   for (const p of jet) {
     if (p.dead) continue; p.t += dt; const a = { x: p.x, y: p.y, z: p.z }, b = { x: p.ox + p.vx * p.t, y: p.oy + p.vy * p.t - .5 * G * p.t * p.t, z: p.oz + p.vz * p.t };
-    const H = (b.y < D.rimY + .02 || b.z < lidZ(D) + .05) ? hitTest(D, a, b) : null; p.x = b.x; p.y = b.y; p.z = b.z;
+    const H = (b.y < D.rimY + .02 || b.z < lidZ(D) + .05 || Math.abs(b.x) > SIDE || b.z > FRONT) ? hitTest(D, a, b) : null; p.x = b.x; p.y = b.y; p.z = b.z;
+    if (S.free && p.k === 0 && p.e === epoch && p.t > .05 && p.y < .7 && p.z > .1 && !H && hitsMan(p.x, p.y, p.z)) { p.dead = true; count.man++; if (GM.on) ledger('man', DROP_ML, false, null, p); continue; }
     if (H) { p.dead = true; p.x = H.x; p.y = H.y; p.z = H.z; if (p.k === 0 && p.e === epoch) splash(H, { x: p.vx, y: p.vy - G * p.t, z: p.vz }, p.t > p.tb); }
   }
   while (jet.length && jet[0].dead) jet.shift();
@@ -834,7 +877,7 @@ function step(dt) {
     dv[j] *= dg; dv[j + 1] = dv[j + 1] * dg - G * dt; dv[j + 2] *= dg;
     const a = { x: dp[j], y: dp[j + 1], z: dp[j + 2] }, b = { x: a.x + dv[j] * dt, y: a.y + dv[j + 1] * dt, z: a.z + dv[j + 2] * dt };
     dp[j] = b.x; dp[j + 1] = b.y; dp[j + 2] = b.z; if (b.y > peakNow && de[i] === epoch) peakNow = b.y;
-    if (b.z > .12 && hitsMan(b.x, b.y, b.z)) { dk[i] = 0; if (de[i] !== epoch) continue; count.man++; if (S.free) continue; V1.set(b.x - man.position.x, .0001, b.z - man.position.z).normalize(); stain(b.x, b.y, b.z, V1, .003); continue; }
+    if (b.z > .12 && hitsMan(b.x, b.y, b.z)) { dk[i] = 0; if (de[i] !== epoch) continue; count.man++; if (GM.on) ledger('man', volume(dr[i]), dr[i] > .0025, null, b); if (S.free) continue; V1.set(b.x - man.position.x, .0001, b.z - man.position.z).normalize(); stain(b.x, b.y, b.z, V1, .003); continue; }
     if (da[i] < .003) continue;
     const H = hitTest(D, a, b); if (H) { dk[i] = 0; if (de[i] === epoch) land(H, dr[i]); } else if (da[i] > 2.5) dk[i] = 0;
   }
@@ -951,7 +994,7 @@ cv.addEventListener('pointermove', e => {
   if (ptr.size === 2) { const [a, b] = [...ptr.values()], q = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) goal.r = clamp(goal.r * pinch / q, .4, 3.6); pinch = q; return; }
   if (moved > 6 && S.view !== 'pov') { goal.th -= dx * .008; goal.ph = clamp(goal.ph - dy * .006, .04, 1.54); }
 });
-const up = e => { if (ptr.delete(e.pointerId) && e.type === 'pointerup' && moved <= 6) { const p = pick(e); if (p) setTarget(p); } };
+const up = e => { if (ptr.delete(e.pointerId) && e.type === 'pointerup' && moved <= 6) { const p = pick(e); if (p && !GM.flat) setTarget(p); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 cv.addEventListener('wheel', e => { e.preventDefault(); goal.r = clamp(goal.r * Math.exp(e.deltaY * .001), .4, 3.6); }, { passive: false });
 
@@ -1042,7 +1085,7 @@ $('best').onclick = () => {
 const zoneKey = h => { if (h.type !== 'wall') return h.type; const a = h.phi / RAD, l = a > 180, b = l ? 360 - a : a; return b < 20 ? 'front' : b < 65 ? (l ? 'lf' : 'rf') : b < 120 ? (l ? 'left' : 'right') : b < 160 ? (l ? 'lb' : 'rb') : 'back'; };
 function verdict() {
   const h = hit, v = TX.v; if (!h) return ['bad', ...v.miss];
-  if (['rim', 'lid', 'floor', 'shell'].includes(h.type)) return ['bad', ...v.out(TX.zone[h.type])];
+  if (['rim', 'lid', 'floor', 'shell', 'tile'].includes(h.type)) return ['bad', ...v.out(TX.zone[h.type])];
   if (h.type === 'water') return ['bad', ...v.water];
   const a = Math.round(h.alpha), broken = h.len > breakLen(S.speed), O = nozzle(S, D);
   if (h.y > D.rimY - .05) return ['mid', ...v.rim(a)];
@@ -1056,7 +1099,7 @@ function labels() {
   SPOTS.forEach(s => { $('p_' + s.id).firstChild.textContent = TX.spots[s.id]; }); for (const [k] of SL) $('l_' + k).textContent = TX.sl[k]; for (const k in BOWLS) $('b_' + k).textContent = TX.bowls[k][0];
   [...$('cams').children].forEach((b, i) => { b.textContent = TX.cams[i]; }); [...$('rates').children].forEach((b, i) => { b.textContent = TX.rates[i]; });
 }
-onLang = () => { labels(); refresh(); stats(); vr.text = ''; };
+onLang = () => { labels(); refresh(); stats(); vr.text = ''; showHist(); };
 const peaks = new Float32Array(110);
 function drawAlpha() {
   const c = $('alpha'), r = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'); if (!w) return; if (c.width !== Math.round(w * r)) { c.width = w * r; c.height = h * r; } g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); if (!hit) return;
@@ -1101,8 +1144,9 @@ const ro = new ResizeObserver(() => { size(); dirty = true; }); ro.observe(stage
 function render() {
   const w = stage.clientWidth, h = stage.clientHeight, L = $('lens'), lx = L.offsetLeft + 3, ly = L.offsetTop + 3, lw = L.clientWidth;
   const tag = $('tag'); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); renderer.clear(); renderer.render(scene, camera);
-  if (hit) {
+  if (hit && !(GM.flat && (torch.visible || !GM.on))) {
     V1.set(hit.x, hit.y, hit.z).project(camera); tag.hidden = V1.z > 1; const tx = (V1.x + 1) / 2 * w, ty = (1 - V1.y) / 2 * h; tag.style.left = clamp(tx, 40, w - 40) + 'px'; tag.style.top = clamp(ty - 14, 44, h - 60) + 'px'; tag.textContent = hit.type === 'water' ? TX.tagWater : hit.alpha.toFixed(0) + '°'; tag.style.background = hit.type === 'water' || hit.alpha > 45 ? '#c93a3a' : hit.alpha > 30 ? '#9a6a00' : '#1f8a5b';
+    if (GM.flat && !GM.play) return;
     // 放大鏡：由盆入面、垂直於入射平面望落去
     const n = V2.set(hit.n.x, hit.n.y, hit.n.z), s = V3.set(hit.v.x, hit.v.y, hit.v.z).normalize().cross(n).normalize(); if (s.dot(V1.set(-hit.x, 0, D.zBot - hit.z)) < 0) s.negate();
     lensCam.position.set(hit.x, hit.y, hit.z).addScaledVector(n, hit.type === 'water' ? .062 : .075).addScaledVector(s, hit.type === 'water' ? .062 : .085); lensCam.position.y += hit.type === 'water' ? .01 : .03; lensCam.up.set(0, 1, 0); lensCam.lookAt(hit.x + n.x * .014, hit.y + n.y * .014, hit.z + n.z * .014); lensCam.updateProjectionMatrix();
@@ -1111,23 +1155,23 @@ function render() {
 }
 function advance(dt) {
   if (dirty) refresh();
-  if (mapAt < MAP_P * MAP_H && (!vr.on || S.heat)) {   // 角度地圖分段計，唔阻畫面
+  if (mapAt < MAP_P * MAP_H && (!vr.on || S.heat) && !GM.flat) {   // 角度地圖分段計，唔阻畫面
     const O = nozzle(S, D), t = performance.now(); while (mapAt < MAP_P * MAP_H && performance.now() - t < (vr.on ? 1.5 : 6)) { map[mapAt] = mapCell(S, D, O, mapAt % MAP_P, mapAt / MAP_P | 0); mapAt++; }
     for (let k = 0; k < MAP_P * MAP_H; k++) { V4.set(colorOf(map[k])); heatPx[k * 4] = V4.r * 255; heatPx[k * 4 + 1] = V4.g * 255; heatPx[k * 4 + 2] = V4.b * 255; heatPx[k * 4 + 3] = map[k] < 0 ? 90 : 255; } heatTex.needsUpdate = true;
   }
-  const sd = dt * S.rate; peakNow = 0; if (sd > 0) { const n = Math.max(1, Math.ceil(sd / (vr.on ? .0045 : STEP))), f1 = S.free, f0 = f1 && freeFrom; for (let i = 0; i < n; i++) { if (f0) { S.free = { ...f1 }; for (const k of ['x', 'y', 'z', 'dx', 'dy', 'dz', 'flow']) S.free[k] = lerp(f0[k], f1[k], (i + 1) / n); } step(sd / n); } if (f1) S.free = f1;
+  const sd = dt * S.rate; peakNow = 0; if (GM.on) gameAdvance(dt); else if (sd > 0) { const n = Math.max(1, Math.ceil(sd / (vr.on ? .0045 : STEP))), f1 = S.free, f0 = f1 && freeFrom; for (let i = 0; i < n; i++) { if (f0) { S.free = { ...f1 }; for (const k of ['x', 'y', 'z', 'dx', 'dy', 'dz', 'flow']) S.free[k] = lerp(f0[k], f1[k], (i + 1) / n); } step(sd / n); } if (f1) S.free = f1;
     if (!vr.on) stepFilm(sd); else if ((filmWait += sd, vr.tick % 2)) { stepFilm(filmWait); filmWait = 0; } peakHold = Math.max(peakNow, peakHold - sd * .12); pkT += sd; if (pkT > .02) { pkT = 0; peaks.copyWithin(0, 1); peaks[109] = Math.max(0, peakNow - D.waterY); } }
-  drawFluid(); if (vr.on) return; if (mapDirty) { mapDirty = mapAt < MAP_P * MAP_H; drawMap(); } if ((uiT += dt) > .2) { uiT = 0; stats(); }
+  drawFluid(); if (vr.on || GM.flat) return; if (mapDirty) { mapDirty = mapAt < MAP_P * MAP_H; drawMap(); } if ((uiT += dt) > .2) { uiT = 0; stats(); }
 }
 /* ============================================================
    11. VR（WebXR）：Meta Quest、HTC Vive 等。同一個場景、同一套物理。
    自己企：手把 = 出口同方向，扳機 = 水壓，身體位置跟頭盔。
    睇示範：扳機瞄準，側鍵（握把）捉住假人移位、轉身。
    ============================================================ */
-const vr = { on: false, me: true, saved: null, place: true, hands: [], held: null, grab: null, job: null, yaw: 0, tick: 0, text: '', hover: '', legs: 0 };
+const vr = { on: false, me: true, saved: null, place: true, hands: [], held: null, grab: null, job: null, yaw: 0, tick: 0, text: '', hover: '', base: 0, lift: 0 };
 const rig = new THREE.Group(), room = new THREE.Group(); room.visible = false; scene.add(room);
 { // 望轉頭都有牆同天花；全部單面，平面版睇唔到
-  const back = new THREE.Mesh(wallM.geometry, wallM.material); back.position.set(0, 1.5, 2.9); back.rotation.y = Math.PI;
+  const back = new THREE.Mesh(wallM.geometry, wallM.material); back.position.set(0, 1.5, 2.9); back.rotation.y = Math.PI; sideWalls.push(back);
   const top = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: hx(0xe8eeea), roughness: .9 })); top.position.set(0, 2.6, 1); top.rotation.x = Math.PI / 2;
   const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .5), new THREE.MeshBasicMaterial({ color: 0xffffff })); lamp.position.set(0, 2.595, 1); lamp.rotation.x = Math.PI / 2; room.add(back, top, lamp);
 }
@@ -1135,12 +1179,15 @@ const canvasPlane = (w, h) => { const c = document.createElement('canvas'); c.wi
 const FONT = 'system-ui,"Noto Sans CJK TC","Noto Sans TC","PingFang TC",sans-serif';
 
 /* ---- 資訊板：VR 入面睇唔到 HTML，所以畫喺一塊板上面 ---- */
-const PW = 1024, PH = 860, pan = canvasPlane(PW, PH), panel = new THREE.Mesh(new THREE.PlaneGeometry(.90, .90 * PH / PW), new THREE.MeshBasicMaterial({ map: pan.t, toneMapped: false }));
-panel.position.set(-.82, 1.42, -.17); panel.rotation.y = .52; room.add(panel);
+const PW = 1024, PH = 1060, pan = canvasPlane(PW, PH), panel = new THREE.Mesh(new THREE.PlaneGeometry(.90, .90 * PH / PW), new THREE.MeshBasicMaterial({ map: pan.t, toneMapped: false }));
+panel.position.set(-.82, 1.36, -.17); panel.rotation.y = .52; room.add(panel);
 const vrButtons = () => {
   const x = TX.vr, row = (y, a) => { const n = a.length, w = (PW - 48 - (n - 1) * 12) / n; return a.map((b, i) => ({ id: b[0], label: b[1], on: b[2], x: 24 + i * (w + 12), y, w, h: 72 })); };
-  return [...row(338, [['me', x.me, vr.me], ['demo', x.demo, !vr.me]]), ...row(422, [['prev', '‹'], ['next', `${TX.bowls[S.bowl][0]}  ›`]]).map((b, i) => (i ? { ...b, x: 144, w: PW - 168 } : { ...b, w: 108 })),
-    ...row(506, RATES.map((r, i) => ['rate' + i, TX.rates[i], S.rate === r])), ...row(590, [['cut', TX.cut, S.cut], ['heat', TX.heat, S.heat], ['wash', TX.wash]]), ...row(674, [...(vr.me ? [] : [['best', x.best]]), ['reset', x.reset], ['exit', x.exit]])];
+  if (GM.page) return gameButtons(row);
+  const step = (y, dn, up, label) => { const w = 150; return [{ id: dn, label: '−', x: 24, y, w, h: 72 }, { id: '', label, x: 24 + w + 12, y, w: PW - 48 - 2 * w - 24, h: 72, flat: true }, { id: up, label: '+', x: PW - 24 - w, y, w, h: 72 }]; };
+  return [...row(338, [['me', x.me, vr.me], ['demo', x.demo, !vr.me], ['game', x.game]]).map(b => ({ ...b, main: b.id === 'game' })), ...row(422, [['prev', '‹'], ['next', `${TX.bowls[S.bowl][0]}  ›`]]).map((b, i) => (i ? { ...b, x: 144, w: PW - 168 } : { ...b, w: 108 })),
+    ...step(506, 'hDn', 'hUp', `${TX.sl.tall}  ${Math.round(S.tall)} cm`), ...step(590, 'vDn', 'vUp', `${TX.sl.speed}  ${S.speed.toFixed(1)} m/s`),
+    ...row(674, RATES.map((r, i) => ['rate' + i, TX.rates[i], S.rate === r])), ...row(758, [['cut', TX.cut, S.cut], ['heat', TX.heat, S.heat], ['wash', TX.wash]]), ...row(842, [...(vr.me ? [] : [['best', x.best]]), ['reset', x.reset], ['exit', x.exit]])];
 };
 function wrapText(g, s, x, y, w, lh, max) {
   const parts = s.match(/[\u3000-\u9fff\uff00-\uffef][、。，；：！？）」]*|[^\s\u3000-\u9fff\uff00-\uffef]+[、。，；：！？）」]*\s*|\s+/g) || []; let line = '', n = 0;
@@ -1149,12 +1196,14 @@ function wrapText(g, s, x, y, w, lh, max) {
 function drawPanel() {
   const n = Math.max(1, count.drops) / 100, out = count.rim + count.lid + count.floor + count.man, q = v => count.drops < 25 ? '…' : v / n < 10 ? (v / n).toFixed(1) : String(Math.round(v / n));
   const [lv, head, body] = verdict(), al = !hit ? '–' : hit.alpha.toFixed(0) + '°', up = Math.max(0, (peakHold - D.waterY) * 100).toFixed(0) + ' cm', B = vrButtons();
-  const key = [lang, lv, head, body, al, up, q(out), q(count.man), vr.hover, B.map(b => b.label + b.on)].join('|'); if (key === vr.text) return; vr.text = key;
+  const key = [lang, lv, head, body, al, up, q(out), q(count.man), vr.hover, GM.page, GM.st, GM.on && scoreNow(), GM.hist.length, B.map(b => b.label + b.on)].join('|'); if (key === vr.text) return; vr.text = key;
   const g = pan.g, col = { ok: '#1f8a5b', mid: '#9a6a00', bad: '#c93a3a' }; g.fillStyle = '#fbfcfa'; g.fillRect(0, 0, PW, PH); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-  g.fillStyle = col[lv]; g.fillRect(0, 0, PW, 186); g.fillStyle = '#fff'; g.font = `700 44px ${FONT}`; g.fillText(head, 28, 62, PW - 56); g.font = `27px ${FONT}`; wrapText(g, body, 28, 104, PW - 56, 34, 3);
+  const band = (c, t, m) => { g.fillStyle = col[c]; g.fillRect(0, 0, PW, 186); g.fillStyle = '#fff'; g.font = `700 46px ${FONT}`; g.fillText(t, 28, 62, PW - 56); g.font = `27px ${FONT}`; wrapText(g, m, 28, 104, PW - 56, 34, 3); };
+  const buttons = () => { for (const b of B) { const h = b.id && vr.hover === b.id; if (!b.flat) { g.fillStyle = b.on ? '#1c4442' : h ? '#ffe9a8' : b.main ? '#ffc93a' : '#eaf0ed'; g.fillRect(b.x, b.y, b.w, b.h); } if (h) { g.strokeStyle = '#d99a00'; g.lineWidth = 5; g.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); } g.fillStyle = b.on ? '#fff' : '#16302f'; g.font = `600 ${b.label.length === 1 ? 44 : 30}px ${FONT}`; g.textAlign = 'center'; g.fillText(b.label, b.x + b.w / 2, b.y + (b.label.length === 1 ? 51 : 47), b.w - 20); g.textAlign = 'left'; } };
+  if (GM.page) { drawGame(g, band, buttons); pan.t.needsUpdate = true; return; }
+  band(lv, head, body);
   [[al, TX.vr.angle], [up, TX.hHigh], [q(out), TX.vr.out], [q(count.man), TX.cMan]].forEach(([v, l], i) => { const x = 28 + i * 248; g.fillStyle = '#16302f'; g.font = `700 54px ${FONT}`; g.fillText(v, x, 256, 232); g.fillStyle = '#5a706e'; g.font = `23px ${FONT}`; g.fillText(l, x, 296, 232); });
-  for (const b of B) { const h = vr.hover === b.id; g.fillStyle = b.on ? '#1c4442' : h ? '#ffe9a8' : '#eaf0ed'; g.fillRect(b.x, b.y, b.w, b.h); if (h) { g.strokeStyle = '#d99a00'; g.lineWidth = 5; g.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); } g.fillStyle = b.on ? '#fff' : '#16302f'; g.font = `600 30px ${FONT}`; g.textAlign = 'center'; g.fillText(b.label, b.x + b.w / 2, b.y + 47, b.w - 20); g.textAlign = 'left'; }
-  g.fillStyle = '#16302f'; g.font = `25px ${FONT}`; wrapText(g, vr.me ? TX.vr.helpMe : TX.vr.helpDemo, 28, 784, PW - 56, 32, 3); pan.t.needsUpdate = true;
+  buttons(); g.fillStyle = '#16302f'; g.font = `25px ${FONT}`; wrapText(g, vr.me ? TX.vr.helpMe : TX.vr.helpDemo, 28, 962, PW - 56, 34, 3); pan.t.needsUpdate = true;
 }
 function press(id) {
   if (id === 'me' || id === 'demo') vrMode(id === 'me');
@@ -1163,7 +1212,15 @@ function press(id) {
   else if (id === 'cut' || id === 'heat') { S[id] = !S[id]; applyCut(); }
   else if (id === 'wash') $('wash').onclick();
   else if (id === 'best') vr.job = { i: 0, k: 0, best: null, m: new Float32Array(MAP_P * MAP_H), sgn: S.lat < 0 ? -1 : 1 };
-  else if (id === 'reset') vr.place = true;
+  else if (id === 'reset') { vr.lift = 0; vr.place = true; }
+  else if (id === 'hDn' || id === 'hUp') { const d = id === 'hUp' ? 5 : -5; if (vr.me) { vr.lift = clamp(vr.lift + d / 100 * .94, -.6, .6); rig.position.y = vr.base + vr.lift; } else { S.tall = clamp(S.tall + d, 120, 200); aimAt(S.target); changed(true); } }
+  else if (id === 'vDn' || id === 'vUp') { S.speed = clamp(Math.round((S.speed + (id === 'vUp' ? .1 : -.1)) * 10) / 10, .8, 3); if (!vr.me) aimAt(S.target); changed(true); }
+  else if (id === 'game') { if (!vr.me) vrMode(true); GM.page = true; GM.st = ''; }
+  else if (id === 'gback') { GM.page = false; GM.st = ''; }
+  else if (id === 'menu') GM.st = '';
+  else if (id === 'quit') gameStop();
+  else if (id === 'start') gameStart();
+  else if (/^lv\d$/.test(id)) GM.lv = +id[2];
   else if (id === 'exit') renderer.xr.getSession().end();
   vr.text = '';
 }
@@ -1204,11 +1261,11 @@ const trigger = h => { const b = h.src && h.src.gamepad && h.src.gamepad.buttons
 const head = { p: new THREE.Vector3(), l: new THREE.Vector3(), q: new THREE.Quaternion(), yaw: 0, ly: 0 }, UP = new THREE.Vector3(0, 1, 0);
 const yawOf = q => { V1.set(0, 0, -1).applyQuaternion(q); V2.set(0, 1, 0).applyQuaternion(q); return Math.atan2(V1.x - V2.x * V1.y, -(V1.z - V2.z * V1.y)); };   // 望低頭都分得清面向邊
 function placeRig(x, z, yaw) {   // 令頭盔而家個位置變成場景入面 (x, z)，面向 yaw
-  rig.rotation.y = head.ly - yaw; rig.position.y = head.l.y < 1.25 ? 1.62 - head.l.y : 0;   // 坐住玩就補返高度
+  rig.rotation.y = head.ly - yaw; vr.base = head.l.y < 1.25 ? 1.62 - head.l.y : 0; rig.position.y = vr.base + vr.lift;   // 坐住玩就補返高度
   V1.set(head.l.x, 0, head.l.z).applyAxisAngle(UP, rig.rotation.y); rig.position.x = x - V1.x; rig.position.z = z - V1.z; rig.updateMatrixWorld(true);
 }
 function vrMode(me) {
-  vr.me = me; vr.held = vr.grab = vr.job = null; S.seated = false; poseSeat(); jet.length = 0; dk.fill(0);
+  gameStop(); GM.page = false; vr.me = me; vr.held = vr.grab = vr.job = null; S.seated = false; poseSeat(); jet.length = 0; dk.fill(0);
   if (me) { S.cut = false; S.rate = 1; S.free = { x: 0, y: 1, z: .4, px: 0, pz: .5, dx: 0, dy: -.5, dz: -.86, flow: 0 }; }
   else { S.free = null; S.cut = true; S.rate = .25; Object.assign(S, { lat: 9, dist: 6, body: 0, tall: 172 }); aimAt(S.target = spotPoint(SPOTS[2])); }
   standG.children.forEach(m => { const leg = m.material === manMat.pants || m.material === manMat.shoe; m.visible = !me || leg; m.castShadow = !me; });
@@ -1232,7 +1289,7 @@ function vrInput(dt) {
     h.over = vr.held === h ? null : overPanel(h); if (h.over && h.over.id) vr.hover = h.over.id;
     const start = h.down && !h.was; h.was = h.down;
     if (start && h.over) { if (h.over.id) { buzz(h, .4, 25); press(h.over.id); if (!vr.on) return; } h.used = true; }
-    else if (start) { h.used = false; vr.held = h; if (vr.me) changed(true); }
+    else if (start) { h.used = false; vr.held = h; if (GM.on && GM.st === 'shake' && GM.wait > .8) GM.fin = true; if (vr.me && !GM.on) changed(true); }
     if (!h.down && vr.held === h) vr.held = null;
     // 示範模式：扳機指住盆內就瞄嗰點
     let len = h.over ? h.over.dist : .9; h.line.visible = !!h.over || !vr.me;
@@ -1254,9 +1311,9 @@ function vrBody(dt) {   // 自己企：頭盔 → 腳同褲嘅位置；手把 �
   let e = head.yaw - vr.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); vr.yaw += e * (1 - Math.exp(-6 * dt));
   man.visible = true; const sx = Math.sin(vr.yaw), sz = -Math.cos(vr.yaw); man.position.set(head.p.x - sx * .09, 0, head.p.z - sz * .09); man.rotation.y = -vr.yaw; S.body = vr.yaw / RAD; S.tall = clamp(head.p.y / .94 * 100, 120, 205); man.scale.setScalar(S.tall / 172);
   const h = vr.held || vr.hands.find(k => k.src && k.src.handedness === 'right') || vr.hands.find(k => k.src), f = { ...S.free };
-  if (h) { Object.assign(f, { x: h.p.x + h.d.x * .04, y: h.p.y + h.d.y * .04, z: h.p.z + h.d.z * .04, dx: h.d.x, dy: h.d.y, dz: h.d.z }); }
-  const want = vr.held && !vr.held.used ? trigger(vr.held) : 0; f.flow = lerp(S.free.flow, want, 1 - Math.exp(-14 * dt)); if (f.flow < .06 && !want) f.flow = 0; f.px = man.position.x; f.pz = man.position.z;
-  freeFrom = S.free; S.free = f; const aim = f.flow > .05 ? { ...S, speed: S.speed * f.flow } : S; hit = h ? trace(D, f, launch(aim), .006) : null; drawGizmo(); drawArc(f.flow === 0);
+  if (h) { Object.assign(f, { x: h.p.x + h.d.x * .04, y: h.p.y + h.d.y * .04, z: h.p.z + h.d.z * .04, dx: h.d.x, dy: h.d.y, dz: h.d.z }); sway(f, GM.on && GM.lv === 1 ? 1 : 0); }
+  const want = vr.held && !vr.held.used ? trigger(vr.held) * gameFlow() : 0; f.flow = lerp(S.free.flow, want, 1 - Math.exp(-14 * dt)); if (f.flow < .06 && !want) f.flow = 0; f.px = man.position.x; f.pz = man.position.z;
+  freeFrom = S.free; S.free = f; const aim = f.flow > .05 ? { ...S, speed: S.speed * f.flow } : S; hit = h ? trace(D, f, launch(aim), .006) : null; drawGizmo(); drawArc(f.flow === 0 && !GM.on); drawTorch(h);
   if (f.flow > 0 && vr.tick % 9 === 0) { if (count.man > manWas) buzz(h, .7, 60); else if (hit && !['wall', 'water'].includes(hit.type)) buzz(h, .35, 40); } if (vr.tick % 9 === 0) manWas = count.man;
 }
 function vrFrame(dt, frame) {
@@ -1267,24 +1324,260 @@ function vrFrame(dt, frame) {
   vrInput(dt); if (!vr.on) return; if (vr.me) vrBody(dt); else arc.visible = false; runBest();
   const cs = head.p.x > .05 ? 1 : head.p.x < -.05 ? -1 : cutSide; if (cs !== cutSide) { cutSide = cs; applyCut(); }
   if (S.heat && vr.me && mapAt >= MAP_P * MAP_H) { const k = [S.bowl, ...['x', 'y', 'z'].map(a => Math.round(S.free[a] / .04))].join(); if (k !== mapKey) { mapKey = k; mapAt = 0; } }
-  advance(dt); drawLabel(); if (vr.tick % 20 === 0 || vr.hover !== vr.last) { vr.last = vr.hover; drawPanel(); }
+  advance(dt); drawLabel(); if (torch.visible) label3.visible = gizmo.visible = false; if (vr.tick % 5 === 0) drawHud(); if (vr.tick % 20 === 0 || vr.hover !== vr.last) { vr.last = vr.hover; drawPanel(); }
   renderer.render(scene, camera);
 }
+
+/* ============================================================
+   12. 計分遊戲：VR 同平面版共用。1 公升尿。
+   乾淨挑戰：100 分起跳，扣分 = 地方權重 ×（0.6 × 毫升 + 0.03 × 滴數）。
+   破壞挑戰：整污糟幾多格就幾多分，同一格唔會重複計，所以要周圍掃。
+   回看唔係錄影：只記每 1/60 秒手把喺邊、指邊度、撳幾深。用同一粒隨機種子
+   重新計一次，每滴尿都會落返同一個位；分數夾唔夾，一重播就知。
+   ============================================================ */
+const TANK = 1000, DROP_ML = Math.PI * JET_R * JET_R * JET_R * 9 * 1e6, TIP_N = 24, TIP_R = .0031, TICK = 1 / 60, MAX_SEC = 180;
+const WEIGHT = { rim: 1, lid: 1.2, floor: 1.5, man: 3 }, DIRT = { rim: 3, lid: 2, floor: 1, shell: 2, man: 4 }, CATS = ['rim', 'lid', 'floor', 'man', 'tail'], DESTROY = 3;
+Object.assign(GM, { st: '', page: false, flat: false, play: null, lv: 0, ml: 0, tip: 0, t: 0, wait: 0, fin: false, hist: [], res: null, v: new THREE.Vector3(), pv: new THREE.Vector3(), mem: new THREE.Vector3(), key: '', acc: 0, rec: null, last: null, n: 0 });
+const penalty = L => CATS.reduce((s, k) => s + Math.min(100, L[k].pts), 0);
+const scoreNow = () => GM.lv === DESTROY ? GM.led.dirt : Math.max(0, Math.round((100 - penalty(GM.led)) * 100) / 100);
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+/* 開局：將所有會影響結果嘅嘢還原，回看先會一模一樣 */
+function gameReset(seed) {
+  wipe(); crowns.length = 0; di = seq = 0; phase = simT = 0; da.fill(0); S.taper = false; rand = seeded(seed); vr.held = null; dirty = false;
+  GM.led = { in: 0, low: 0, wall: 0, ang: 0, water: 0, flow: 0, ft: 0, dirt: 0, cells: new Set() }; for (const k of CATS) GM.led[k] = { ml: 0, n: 0, pts: 0 };
+  Object.assign(GM, { on: true, st: 'count', seed, ml: TANK, tip: 0, t: 0, n: 0, wait: 3, fin: false, res: null, key: '', acc: 0, last: null, rec: [] });
+}
+function gameStart() {   // VR
+  if (!vr.me) vrMode(true); S.heat = S.cut = false; applyCut(); setRate(1); gameReset(Math.random() * 2 ** 31 | 0); GM.page = true; vr.place = true; night(GM.lv === 2); newToken();
+}
+function gameStop() { if (GM.on || GM.play) rand = Math.random; GM.on = false; GM.play = null; GM.st = ''; night(false); }
+function night(on) { renderer.toneMappingExposure = on ? .085 : .92; torch.visible = on; }
+const torch = new THREE.SpotLight(0xfff0d0, 9, 4, .34, .7, 1); torch.visible = false; scene.add(torch, torch.target);
+function drawTorch(hand) {
+  if (!torch.visible || !S.free) return; const o = hand && vr.hands.find(k => k.src && k !== hand);
+  if (o) { torch.position.copy(o.p); torch.target.position.copy(o.p).add(o.d); } else { const c = vr.on ? head.p : camera.position; torch.position.copy(c); torch.target.position.set(S.free.x + S.free.dx * .5, .2, S.free.z + S.free.dz * .5); } torch.target.updateMatrixWorld();
+}
+
+/* 記低一滴落咗去邊。tail = 收尾甩出嚟嗰幾滴，乾淨挑戰計雙倍 */
+function ledger(type, ml, tail, al, H) {
+  if (!GM.on) return; const L = GM.led;
+  if (type === 'wall' || type === 'water') { L.in += ml; if (al != null) { if (type === 'water') L.water += ml; else { L.wall += ml; L.ang += al * ml; if (al <= 30) L.low += ml; } } return; }
+  const z = WEIGHT[type] ? type : 'floor', c = L[tail ? 'tail' : z]; c.ml += ml; c.n++; c.pts += WEIGHT[z] * (.6 * ml + .03) * (tail ? 2 : 1);
+  if (!H) return; const g = (v, s = .1) => Math.floor(v / s + 1e-6), a = Math.floor(Math.atan2(H.x, H.z) / TAU * 24);   // 地、牆 10 cm 一格；座圈、外身分扇形
+  const id = type === 'floor' ? `f${g(H.x)},${g(H.z)}` : type === 'tile' ? `t${H.n.x | 0}${H.n.z | 0},${g(Math.abs(H.n.z) > .5 ? H.x : H.z)},${g(H.y)}` : type === 'lid' ? `l${g(H.x, .05)},${g(H.y, .05)}` : type === 'rim' ? `r${a}` : type === 'shell' ? `s${a},${g(H.y)}` : `m${g(H.y)},${H.x > man.position.x ? 1 : 0}`;
+  if (!L.cells.has(id)) { L.cells.add(id); L.dirt += DIRT[type] || 1; }
+}
+/* 膀胱就快空：水壓慢慢跌，落點會自己縮近 */
+const gameFlow = () => !GM.on ? 1 : GM.st !== 'run' ? 0 : GM.ml < 60 ? .45 + .55 * GM.ml / 60 : 1;
+function sway(f, k) { if (!k) return; const t = performance.now() / 1000; f.dx += k * (.052 * Math.sin(t * 1.25) + .022 * Math.sin(t * 3.3 + 1)); f.dy += k * (.036 * Math.sin(t * 1.7 + 2) + .016 * Math.sin(t * 4.1)); const L = Math.hypot(f.dx, f.dy, f.dz); f.dx /= L; f.dy /= L; f.dz /= L; }
+
+/* ---- 一格 1/60 秒。真打同回看都行呢段，唔准用幀率、真時間或者 Math.random ---- */
+const CH = [['x', 1e3], ['y', 1e3], ['z', 1e3], ['dx', 2e3], ['dy', 2e3], ['dz', 2e3], ['flow', 200], ['px', 200], ['pz', 200], ['yaw', 1], ['tall', 1], ['fin', 1]];
+const pack = u => CH.map(([k, s]) => Math.round((u[k] || 0) * s)), unpack = a => { const u = {}; CH.forEach(([k, s], i) => { u[k] = a[i] / s; }); return u; };
+function gameTick(q) {
+  const u = unpack(q), was = GM.last || u; GM.last = u; GM.n++; GM.rec.push(q);
+  S.body = u.yaw; S.tall = u.tall; man.position.set(u.px, 0, u.pz); man.rotation.y = -u.yaw * RAD; man.scale.setScalar(u.tall / 172);
+  for (let i = 1; i <= 4; i++) { const f = {}; for (const [k] of CH) f[k] = lerp(was[k], u[k], i / 4); S.free = f; step(TICK / 4); } S.free = u; GM.film = (GM.film || 0) + TICK;
+  GM.t += TICK; const hand = GM.play || GM.flat ? null : vr.held || vr.hands.find(k => k.src);
+  if (GM.st === 'run') {
+    if (u.flow > 0) { GM.led.flow += u.flow * TICK; GM.led.ft += TICK; }
+    if (GM.ml <= 0) { Object.assign(GM, { st: 'shake', tip: TIP_N, wait: 0, drip: .9 }); GM.pv.set(0, 0, 0); GM.v.set(0, 0, 0); GM.mem.set(0, 0, 0); buzz(hand, .8, 160); } else if (GM.t > MAX_SEC) { GM.st = 'settle'; GM.wait = 1.4; GM.late = true; }
+  } else if (GM.st === 'shake') {
+    GM.wait += TICK; GM.pv.copy(GM.v); V1.set(u.x - was.x, u.y - was.y, u.z - was.z).divideScalar(TICK); GM.v.lerp(V1, .5); if (GM.v.length() > GM.mem.length()) GM.mem.copy(GM.v); else GM.mem.multiplyScalar(Math.exp(-9 * TICK));   // 水滴係喺手停低嗰刻甩出去，帶住停之前嘅速度
+    const acc = GM.v.distanceTo(GM.pv) / TICK, fling = () => { GM.tip--; const m = GM.mem, e = .08 + .3 * m.length(), r = () => rnd(-e, e); drop(u.x, u.y, u.z, m.x + u.dx * .15 + r(), m.y + u.dy * .15 + r(), m.z + u.dz * .15 + r(), TIP_R, 1); };
+    if (GM.wait > .3) { if (acc > 9 && rand() < TICK * Math.min(16, acc * .5)) { fling(); buzz(hand, .3, 20); } else if ((GM.drip -= TICK) <= 0) { GM.drip = rnd(.9, 1.4); fling(); } }
+    if (GM.tip <= 0 || (u.fin && GM.wait > .8) || GM.wait > 20) { for (; GM.tip > 0; GM.tip--) { ledger('man', .125, true, null, { x: u.px, y: .5, z: u.pz }); count.man++; } GM.st = 'settle'; GM.wait = 1.4; }
+  } else if (GM.st === 'settle') { GM.wait -= TICK; if (GM.wait <= 0) gameDone(hand); }
+}
+/* 每幀叫一次：將真手嘅動作切成 1/60 秒一格 */
+function gameAdvance(dt) {
+  if (GM.st === 'count') { GM.wait -= dt; if (GM.wait <= 0) { GM.st = 'run'; GM.prev = null; } return; }
+  if (GM.play) { GM.acc += dt * S.rate * (GM.play.fast || 1); const t0 = performance.now(); while (GM.on && GM.acc >= TICK) { GM.acc -= TICK; const q = GM.play.rec[GM.n]; if (!q) { gameDone(null); break; } gameTick(q); if (performance.now() - t0 > 24) { GM.acc = 0; break; } } flushFilm(); return; }
+  const f = S.free, cur = { ...f, px: man.position.x, pz: man.position.z, yaw: S.body, tall: S.tall, fin: GM.fin ? 1 : 0 }, prev = GM.prev || cur; GM.acc += dt; const m = Math.floor(GM.acc / TICK); GM.acc -= m * TICK; if (!m) return; GM.prev = cur;
+  if (GM.t || cur.flow > 0) for (let i = 1; i <= m && GM.on; i++) { const u = {}; for (const [k] of CH) u[k] = lerp(prev[k], cur[k], i / m); u.fin = cur.fin; gameTick(pack(u)); }
+  Object.assign(S, { free: f, body: cur.yaw, tall: cur.tall }); man.position.set(cur.px, 0, cur.pz); flushFilm();
+}
+function flushFilm() { if (GM.film && (!vr.on || vr.tick % 2)) { stepFilm(GM.film); GM.film = 0; } }
+function gameDone(hand) {
+  const L = GM.led, sc = scoreNow(), worst = CATS.slice().sort((a, b) => L[b].pts - L[a].pts)[0], tot = Math.max(1, L.wall + L.water);
+  const tip = GM.lv === DESTROY ? 'destroy' : sc >= 95 ? 'perfect' : L.water / tot > .5 && L[worst].pts < 12 ? 'water' : worst;
+  const r = { sc, lv: GM.lv, bowl: S.bowl, speed: S.speed, seed: GM.seed, sec: Math.round(GM.t * 10) / 10, hug: Math.round(L.low / TANK * 100), ang: L.wall > 5 ? Math.round(L.ang / L.wall) : null, press: Math.round(L.flow / Math.max(.01, L.ft) * 100), cells: L.cells.size, cats: CATS.map(k => [k, Math.min(100, L[k].pts), L[k].ml]), tip, from: GM.flat ? 'flat' : 'vr', late: GM.late };
+  GM.late = false; GM.on = false; rand = Math.random; night(false);
+  if (GM.play) { const p = GM.play; p.end = true; p.ok = matches(sc, p.sc, p.lv); GM.st = 'played'; drawFlat(); return; }
+  r.no = GM.hist.length + 1; r.rec = GM.rec; r.token = GM.token; GM.res = r; GM.hist.push(r); GM.st = 'done'; buzz(hand, .9, 250); vr.text = ''; showHist(); if (GM.flat) showCard(r);
+}
+/* 同一款瀏覽器重播會一字不差；唔同瀏覽器嘅數學函數有極細出入，所以留少少位 */
+const matches = (a, b, lv) => Math.abs(a - b) <= (lv === DESTROY ? Math.max(5, b * .03) : 1.5);
+const num = r => r.lv === DESTROY ? String(Math.round(r.sc)) : r.sc.toFixed(r.sc % 1 ? 2 : 0), ptsOf = r => TX.game.pts(num(r)), tone = r => r.lv === DESTROY ? 'mid' : r.sc >= 85 ? 'ok' : r.sc >= 60 ? 'mid' : 'bad', TONE = { ok: '#1f8a5b', mid: '#9a6a00', bad: '#c93a3a' };
+const recLine = r => { const g = TX.game; return [r.lv === DESTROY ? g.area(r.cells) : g.hug(r.hug), r.lv === DESTROY || r.ang == null ? '' : g.avg(r.ang), g.press(r.press), g.sec(Math.round(r.sec))].filter(Boolean).join(' · '); };
+const lostLine = r => { if (r.lv === DESTROY) return ''; const g = TX.game, a = r.cats.filter(c => c[1] >= .5).sort((a, b) => b[1] - a[1]); return a.length ? a.map(c => `${g.cat[c[0]]} −${Math.round(c[1])}`).join(' · ') : g.clean; };
+const isTop = r => !GM.hist.some(h => (h.lv === DESTROY) === (r.lv === DESTROY) && h.sc > r.sc);
+
+/* ---- VR：馬桶上面嘅小牌 ---- */
+const hud = canvasPlane(640, 250), hudM = new THREE.Mesh(new THREE.PlaneGeometry(.46, .18), new THREE.MeshBasicMaterial({ map: hud.t, toneMapped: false })); hudM.rotation.x = -.42; hudM.visible = false; room.add(hudM);
+function hudText() {
+  const g = TX.game, st = GM.st, r = st === 'done' ? GM.res : { sc: scoreNow(), lv: GM.lv }, d = GM.lv === DESTROY;
+  return { big: st === 'count' ? String(Math.max(1, Math.ceil(GM.wait))) : st === 'shake' ? `${g.drops} ${GM.tip}` : st === 'run' ? `${Math.ceil(GM.ml / 10) * 10} mL` : g.pts(d ? num(r) : Math.round(r.sc)), pts: g.pts(d ? num(r) : Math.round(r.sc)), tone: tone(r), bar: st === 'count' ? 1 : GM.ml / TANK,
+    msg: st === 'count' ? (GM.flat ? g.readyF : g.ready) : st === 'run' ? (d ? g.holdD : GM.flat ? g.holdF : g.hold) : st === 'shake' ? (GM.flat ? g.shakeF : GM.wait > 5 ? g.end : d ? g.shakeD : g.shake) : st === 'settle' ? g.settle : g.look };
+}
+function drawHud() {
+  hudM.visible = GM.on || GM.st === 'done'; if (!hudM.visible) return; hudM.position.set(0, D.rimY + .60, -.27); const h = hudText(), st = GM.st, key = [h.big, h.msg, h.pts, lang].join('|');
+  if (key === GM.key) return; GM.key = key; const c = hud.g; c.fillStyle = '#16302f'; c.fillRect(0, 0, 640, 250); c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `700 84px ${FONT}`; c.fillText(h.big, 26, 92, st === 'run' || st === 'shake' ? 370 : 590);
+  if (st === 'run' || st === 'shake') { c.textAlign = 'right'; c.fillStyle = { ok: '#7fe0ae', mid: '#ffd45e', bad: '#ff9a8f' }[h.tone]; c.font = `700 60px ${FONT}`; c.fillText(h.pts, 614, 86, 220); c.textAlign = 'left'; }
+  c.fillStyle = '#2f5553'; c.fillRect(26, 118, 588, 22); c.fillStyle = '#ffc93a'; c.fillRect(26, 118, 588 * h.bar, 22); c.fillStyle = '#fff'; c.font = `600 34px ${FONT}`; wrapText(c, h.msg, 26, 186, 588, 42, 2); hud.t.needsUpdate = true;
+}
+/* ---- VR 操作板嘅遊戲版面 ---- */
+function gameButtons(row) {
+  const g = TX.game; if (GM.on) return row(960, [['quit', g.quit]]);
+  if (GM.st === 'done') return row(500, [['start', g.again], ['menu', g.menu], ['gback', g.back]]);
+  return [...row(214, g.lv.map((n, i) => ['lv' + i, n, GM.lv === i])), ...row(298, [['prev', '‹'], ['next', `${TX.bowls[S.bowl][0]}  ›`]]).map((b, i) => (i ? { ...b, x: 144, w: PW - 168 } : { ...b, w: 108 })), ...row(382, [['start', g.start]]).map(b => ({ ...b, main: true })), ...row(960, [['gback', g.back]])];
+}
+function drawGame(g, band, buttons) {
+  const x = TX.game, r = GM.res, d = GM.lv === DESTROY, text = (s, px, X, Y, w, c = '#16302f', wt = 400) => { g.fillStyle = c; g.font = `${wt} ${px}px ${FONT}`; g.fillText(s, X, Y, w); };
+  const lines = (L, y, gap) => CATS.forEach((k, i) => { const c = L[i]; text(x.cat[k], 29, 28, y + i * gap, 560); g.textAlign = 'right'; text(`${c[1] < 10 ? c[1].toFixed(1) : Math.round(c[1])} mL`, 27, 780, y + i * gap, 200, '#5a706e'); if (!d) text('−' + Math.round(c[0]), 34, PW - 28, y + i * gap, 180, c[0] >= .5 ? '#c93a3a' : '#1f8a5b', 700); g.textAlign = 'left'; });
+  if (GM.on) { band(d ? 'mid' : 'ok', hudText().pts, GM.st === 'shake' ? (d ? x.shakeD : x.shake) + ' ' + x.end : d ? x.rulesD : x.rules); lines(CATS.map(k => [Math.min(100, GM.led[k].pts), GM.led[k].ml]), 260, 58); }
+  else if (GM.st === 'done') { band(tone(r), ptsOf(r), x.tips[r.tip]); text(recLine(r), 28, 28, 226, PW - 56, '#5a706e'); lines(r.cats.map(c => [c[1], c[2]]), 276, 46); }
+  else band(d ? 'mid' : 'ok', TX.gTitle, d ? x.rulesD : x.rules);
+  buttons(); if (GM.on) return; const y0 = GM.st === 'done' ? 632 : 520; text(x.rec, 28, 28, y0, PW - 56, '#5a706e', 600);
+  if (!GM.hist.length) text(x.none, 28, 28, y0 + 50, PW - 56);
+  GM.hist.slice(-5).reverse().forEach((h, i) => { const y = y0 + 58 + i * 64; text(ptsOf(h), 36, 28, y, 176, TONE[tone(h)], 700); text(`${x.lv[h.lv]} · ${TX.bowls[h.bowl][0]}${isTop(h) ? ' · ' + x.best : ''}`, 25, 220, y - 14, PW - 248, '#16302f', 600); text(recLine(h), 23, 220, y + 14, PW - 248, '#5a706e'); });
+}
+
+/* ============================================================
+   13. 平面版玩法：滑鼠／手指瞄準，撳住就射，WASD／方向鍵移位，Q、E 轉身
+   ============================================================ */
+const F = { x: 0, y: -.1, tx: 0, ty: -.1, down: false, was: false, bx: 0, bz: 0, yaw: 0, pit: -.92, tip: new THREE.Vector3(), keys: new Set() };
+function legsOnly(on) { standG.children.forEach(m => { m.visible = !on || m.material === manMat.pants || m.material === manMat.shoe; m.castShadow = !on; }); }
+function flatEnter() { if (!GM.saved) GM.saved = { ...S }; document.body.classList.add('playing'); room.visible = true; panel.visible = label3.visible = arc.visible = hudM.visible = false; $('gCard').hidden = true; closeDialogs(); size(); }
+function flatStart(lv) {
+  flatEnter(); if (S.seated) { S.seated = false; poseSeat(); } GM.flat = true; GM.lv = lv; GM.play = null; Object.assign(S, { cut: false, heat: false, ghost: false, view: 'game', rate: 1, tall: 172, lock: false }); if (lv === DESTROY) S.speed = 3; else S.speed = GM.saved.speed;
+  legsOnly(true); poseMan(); applyCut(); gameReset(Math.random() * 2 ** 31 | 0); Object.assign(F, { bx: .06, bz: D.top.f + RIM_W + .30, yaw: 0, pit: -.92, tx: 0, ty: -.1, x: 0, y: -.1, down: false, was: false }); S.free = { x: .06, y: .8, z: F.bz - .16, px: .06, pz: F.bz, dx: 0, dy: -.6, dz: -.8, flow: 0 }; night(lv === 2); newToken(); drawFlat();
+}
+function flatLeave() {
+  gameStop(); GM.flat = false; document.body.classList.remove('playing', 'watching'); room.visible = false; $('gCard').hidden = true; $('gHud').hidden = true; $('lens').style.visibility = ''; F.keys.clear(); if (GM.saved) { const b = S.bowl; Object.assign(S, GM.saved, { free: null }); GM.saved = null; if (b !== S.bowl) { D = BOWLS[S.bowl]; buildToilet(); } }
+  legsOnly(false); poseSeat(); wand.visible = false; mapKey = ''; mapAt = 0; setRate(S.rate); if (S.target) aimAt(S.target); wipe(); applyCut(); setView(S.view === 'game' ? 'side' : S.view); size();
+}
+const eye = () => camera.position.set(F.bx - Math.sin(F.yaw) * .02, 1.62, F.bz + Math.cos(F.yaw) * .02);
+function flatBody(dt) {
+  const k = F.keys, mv = 1.1 * dt, sx = Math.sin(F.yaw), cx = Math.cos(F.yaw), a = (k.has('r') ? 1 : 0) - (k.has('l') ? 1 : 0), b = (k.has('u') ? 1 : 0) - (k.has('d') ? 1 : 0); F.yaw += ((k.has('e') ? 1 : 0) - (k.has('q') ? 1 : 0)) * 1.5 * dt;
+  F.bx = clamp(F.bx + (cx * a + sx * b) * mv, -1.9, 1.9); F.bz = clamp(F.bz + (sx * a - cx * b) * mv, -.15, 2.6);
+  { const o = outerDims(D, D.rimY), ox = o.a + .15, oz = F.bz >= 0 ? o.f + .15 : 9, q = Math.hypot(F.bx / ox, F.bz / oz); if (q < 1) { F.bx /= q || 1; if (F.bz >= 0) F.bz /= q || 1; } }   // 唔可以企入馬桶
+  const wide = GM.lv === DESTROY || Math.abs(F.yaw) > .05, edge = v => Math.sign(v) * smooth(.62, 1, Math.abs(v)); if (wide && GM.st === 'run') { F.yaw += edge(F.tx) * 1.7 * dt; F.pit = clamp(F.pit + edge(F.ty) * 1.2 * dt, -1.35, .1); }
+  const e = 1 - Math.exp(-(GM.st === 'shake' ? 90 : 26) * dt); F.x += (F.tx - F.x) * e; F.y += (F.ty - F.y) * e;
+  eye(); camera.up.set(0, 1, 0); camera.rotation.set(F.pit, -F.yaw, 0, 'YXZ'); camera.fov = camera.aspect < 1 ? 74 : 62; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); ray.setFromCamera({ x: F.x, y: F.y }, camera); ray.near = 0;
+  const f = { ...S.free, px: F.bx, pz: F.bz }, O = { x: F.bx + sx * .17, y: .80, z: F.bz - cx * .17 };
+  if (GM.st === 'shake') {   // 滑鼠帶住出口郁：掃得愈快甩得愈遠
+    const d = ray.ray.direction, o = ray.ray.origin, t = d.y < -.05 ? (o.y - .66) / -d.y : 1, tx = o.x + d.x * t, tz = o.z + d.z * t, L = Math.hypot(tx - F.bx, tz - F.bz), m = Math.min(1, .55 / (L || 1)); Object.assign(f, { x: F.bx + (tx - F.bx) * m, y: .66, z: F.bz + (tz - F.bz) * m, dx: sx * .2, dy: -.96, dz: -cx * .2 });
+  } else {
+    let T = null; for (const h of ray.intersectObjects([bowlPick, water, solidMesh, seatG.userData.seat, floor, wallM, ...sideWalls], false)) { if (h.object === bowlPick && h.point.y < D.waterY) continue; T = h.point; break; }
+    if (T) { const s = solveAim(O, S.speed, T), c = Math.cos(s.pitch); Object.assign(f, O, { dx: Math.sin(s.yaw) * c, dy: Math.sin(s.pitch), dz: -Math.cos(s.yaw) * c }); sway(f, GM.lv === 1 ? 1 : .28); }
+  }
+  const want = F.down && GM.st === 'run' ? gameFlow() : 0; f.flow = lerp(S.free.flow, want, 1 - Math.exp(-14 * dt)); if (f.flow < .06 && !want) f.flow = 0; if (F.down && !F.was && GM.st === 'shake' && GM.wait > .8) GM.fin = true; F.was = F.down;
+  S.free = f; S.body = F.yaw / RAD; S.tall = 172; man.visible = true; man.position.set(F.bx - sx * .04, 0, F.bz + cx * .04); man.rotation.y = -F.yaw; man.scale.setScalar(1); hit = trace(D, f, launch({ ...S, speed: S.speed * Math.max(.45, f.flow || 1) }), .006); drawGizmo(); drawTorch(null); if (torch.visible) gizmo.visible = false;
+}
+const PADS = { ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r', q: 'q', e: 'e' };
+addEventListener('keydown', e => { if (!GM.flat || !GM.on || e.target.matches('input')) return; const k = PADS[e.key] || PADS[e.key.toLowerCase()]; if (k) F.keys.add(k); else if (e.key === ' ') F.down = true; else if (e.key === 'Escape') flatLeave(); else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+addEventListener('keyup', e => { const k = PADS[e.key] || PADS[e.key.toLowerCase()]; if (k) F.keys.delete(k); if (e.key === ' ') F.down = false; }, true); addEventListener('blur', () => { F.keys.clear(); F.down = false; });
+const flatAim = e => { const b = cv.getBoundingClientRect(), up = e.pointerType === 'touch' ? 70 : 0; F.tx = clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1); F.ty = clamp(1 - (e.clientY - up - b.top) / b.height * 2, -1, 1); };   // 手指會遮住，準星放高少少
+for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (!GM.flat || GM.play || !GM.on) return; e.stopImmediatePropagation(); if (t === 'pointermove' || t === 'pointerdown') flatAim(e); if (t === 'pointerdown') { try { cv.setPointerCapture(e.pointerId); } catch (x) {} F.down = true; } if (t === 'pointerup' || t === 'pointercancel') F.down = false; }, true);
+document.querySelectorAll('#gPad button').forEach(b => { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); F.keys.add(k); }); for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, () => F.keys.delete(k)); });
+
+/* ---- 回看 ---- */
+const wand = new THREE.Group(); { const b = new THREE.Mesh(new THREE.CylinderGeometry(.011, .014, .08, 16), new THREE.MeshStandardMaterial({ color: hx(0xd9a986), roughness: .8 })); b.rotation.x = -Math.PI / 2; b.position.z = .03; wand.add(b); wand.visible = false; scene.add(wand); }
+function replay(r) {
+  if (vr.on) return; flatEnter(); document.body.classList.add('watching'); GM.flat = true; GM.lv = r.lv; if (S.seated) { S.seated = false; poseSeat(); }
+  Object.assign(S, { bowl: r.bowl, speed: r.speed, cut: r.lv !== DESTROY, heat: false, ghost: false, view: 'side', free: null }); D = BOWLS[r.bowl]; buildToilet(); legsOnly(false); gameReset(r.seed); GM.play = { rec: r.rec, sc: r.sc, sec: r.sec, lv: r.lv, name: r.name || '', src: r, fast: 1 }; S.free = unpack(r.rec[0]); GM.st = 'run'; setRate(1); applyCut(); setView('side'); $('lens').style.visibility = r.lv === DESTROY ? 'hidden' : ''; if (r.lv === DESTROY) Object.assign(goal, { r: 3.4, y: .7, z: .7, th: -.7, ph: .95 }); drawFlat();
+}
+function playFrame() { const f = S.free; wand.visible = GM.st === 'run' || GM.st === 'shake'; wand.position.set(f.x, f.y, f.z); V1.set(f.dx, f.dy, f.dz).normalize(); wand.quaternion.setFromUnitVectors(V2.set(0, 0, -1), V1); hit = f.flow > 0 ? trace(D, f, launch({ ...S, speed: S.speed * f.flow }), .006) : null; drawGizmo(); }
+
+/* ---- 畫面上面嘅資訊、結果卡、紀錄 ---- */
+let flatKey = '';
+function drawFlat() {
+  const on = GM.flat && (GM.on || GM.play); $('gHud').hidden = !on; if (!on) return; const g = TX.game, p = GM.play, h = p ? null : hudText();
+  const a = p ? `${p.name ? p.name + ' · ' : ''}${g.lv[p.lv]}` : h.big, b = p ? `${g.sec((GM.t).toFixed(0))} / ${g.sec(Math.round(p.sec))}` : GM.st === 'count' ? '' : h.pts, c = p ? (p.end ? `${g.pts(num(p))} · ${p.ok ? g.same : g.differ}` : `${g.pts(num({ sc: scoreNow(), lv: p.lv }))}`) : h.msg, w = p ? GM.n / p.rec.length : h.bar, key = [a, b, c, w.toFixed(3)].join(); if (key === flatKey) return; flatKey = key;
+  $('gA').textContent = a; $('gB').textContent = b; $('gC').textContent = c; $('gBar').style.width = w * 100 + '%';
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function btn(text, fn, cls) { const b = el('button', text, cls); b.onclick = fn; return b; }
+function showCard(r) {
+  const g = TX.game, c = $('gCard'); c.hidden = false; c.textContent = ''; const h = el('strong', ptsOf(r)); h.style.color = TONE[tone(r)]; c.append(h, el('p', g.tips[r.tip]), el('p', recLine(r) + (lostLine(r) ? '\n' + lostLine(r) : ''), 'hint'), upload(r)); const row = el('div', null, 'btns'); row.append(btn(g.again, () => flatStart(r.lv), 'main'), btn(g.watch, () => replay(r)), btn(g.board, openBoard), btn(g.close, flatLeave)); c.append(row);
+}
+function showHist() {
+  const box = $('gList'), g = TX.game; box.textContent = '';
+  for (const r of GM.hist.slice().reverse()) { const li = el('li'), b = el('b', ptsOf(r)), row = el('div', null, 'btns'); b.style.color = TONE[tone(r)]; row.append(btn(g.watch, () => replay(r))); li.append(b, el('span', `${g.lv[r.lv]} · ${r.from === 'vr' ? 'VR' : g.flat} · ${TX.bowls[r.bowl][0]}${isTop(r) ? ' · ' + g.best : ''}`), el('p', recLine(r) + (lostLine(r) ? '\n' + lostLine(r) : '')), row, upload(r)); box.append(li); }
+}
+
+/* ============================================================
+   14. 全球排行榜。伺服器只有四個動作：攞憑證、交分、睇榜、攞回看。
+   只送暱稱、分數同動作紀錄；連唔到就照樣玩到，只係冇全球榜。
+   ============================================================ */
+const API = new URLSearchParams(location.search).get('api') || 'https://splash-api.mythogenengine.com';
+async function api(path, body, fresh) { const r = await fetch(API + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: fresh ? 'reload' : 'default' }); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || r.status), { code: j.error }); return j; }
+function newToken() { GM.token = api('/start', {}).then(j => j.token).catch(() => null); }
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); }, unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const pipe = async (u, s) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+async function encodeRun(r) { const o = [], put = v => { v = v << 1 ^ v >> 31; v >>>= 0; while (v > 127) { o.push(v & 127 | 128); v >>>= 7; } o.push(v); }; let p = CH.map(() => 0); for (const q of r.rec) { q.forEach((v, i) => put(v - p[i])); p = q; } return b64(await pipe(new Uint8Array(o), new CompressionStream('deflate-raw'))); }
+async function decodeRun(s) { const u = await pipe(unb64(s), new DecompressionStream('deflate-raw')), rec = []; let i = 0, p = CH.map(() => 0); while (i < u.length) { p = p.map(v => { let n = 0, k = 0, b; do { b = u[i++]; n |= (b & 127) << k; k += 7; } while (b & 128); return v + (n >>> 1 ^ -(n & 1)); }); rec.push(p); } return rec; }
+/* 暱稱只有一個，三處共用：揀挑戰、玩完張卡、排行榜 */
+let nick = ''; try { nick = localStorage.getItem('splash_name') || ''; } catch (e) {}
+function nameField() {
+  const n = el('input', null, 'nick'); n.type = 'text'; n.maxLength = 12; n.placeholder = TX.game.name; n.setAttribute('aria-label', TX.game.nameL); n.autocomplete = 'nickname'; n.value = nick;
+  n.oninput = () => { nick = n.value; for (const o of document.querySelectorAll('.nick')) if (o !== n) o.value = nick; try { localStorage.setItem('splash_name', nick); } catch (e) {} }; return n;
+}
+function nameRow() { const l = el('label', null, 'nickRow'); l.append(el('span', TX.game.nameL), nameField()); return l; }
+function upload(r, done) {
+  const g = TX.game, box = el('div', null, 'up'); if (r.lv !== 0 && r.lv !== DESTROY) { box.append(el('p', g.noRank, 'hint')); return box; } if (r.late) return box; if (r.sent) { box.append(el('p', g.notTop, 'hint')); return box; }
+  if (r.rank) { box.append(el('p', g.ranked(r.rank), 'hint')); return box; }
+  const n = nameField(), ai = el('input'), lb = el('label', null, 'check'), msg = el('p', '', 'hint'), go = btn(g.send, async () => {
+    if (r.busy) return; r.busy = go.disabled = true; msg.textContent = g.sending;
+    try { const token = await r.token; if (!token) throw { code: 'offline' }; const j = await api('/submit', { token, name: nick, board: `${r.lv === DESTROY ? 'dirty' : 'clean'}-${ai.checked ? 'ai' : r.from}`, score: r.sc, sec: r.sec, bowl: r.bowl, speed: r.speed, seed: r.seed, extra: r.lv === DESTROY ? r.cells : r.hug, run: await encodeRun(r) }); r.rank = j.rank; r.sent = true; msg.textContent = j.rank ? g.ranked(j.rank) : g.notTop; n.remove(); go.remove(); lb.remove(); if (done) done(ai.checked ? 'ai' : r.from, msg.textContent); }
+    catch (e) { go.disabled = false; msg.textContent = g.err[e.code] || g.err.offline; }
+    r.busy = false;
+  });
+  ai.type = 'checkbox'; lb.append(ai, el('span', g.ai)); const row = el('div', null, 'btns'); row.append(n, go); box.append(row, lb, msg); return box;
+}
+const LB = { mode: 'clean', from: 'flat', when: 'month' };
+function closeDialogs() { for (const d of ['lb', 'gMenu', 'vrHint']) if ($(d).open) $(d).close(); }
+function drawMine(note) {
+  const g = TX.game, box = $('lbMine'), lv = LB.mode === 'dirty' ? DESTROY : 0; box.textContent = '';
+  const r = GM.hist.filter(h => h.lv === lv && !h.late && !h.sent).sort((a, b) => b.sc - a.sc || a.sec - b.sec)[0];
+  if (note) box.append(el('p', note)); if (r) { box.append(el('p', g.mine(ptsOf(r))), upload(r, (from, text) => { LB.from = from; drawBoard(true, text); })); return; }
+  const row = el('div', null, 'btns'); row.append(btn(g.playT, () => flatStart(lv), 'main')); box.append(nameRow(), el('p', g.first(g.lv[lv]), 'hint'), row);
+}
+function openBoard() { const r = GM.hist.filter(h => (h.lv === 0 || h.lv === DESTROY) && !h.sent).pop(); if (r) Object.assign(LB, { mode: r.lv ? 'dirty' : 'clean', from: r.from }); if (!$('lb').open) $('lb').showModal(); drawBoard(); }
+/* 站長核實：網址加 ?audit 就會喺榜上出現個掣，逐局快速重算，搵出報大數嘅人 */
+async function audit() {
+  const ids = [], list = [...$('lbList').children]; for (const li of list) { if (!li.dataset.id) continue; const j = await api('/replay?id=' + li.dataset.id), lv = LB.mode === 'dirty' ? DESTROY : 0, sc = +li.dataset.score; replay({ sc, sec: 0, lv, bowl: li.dataset.bowl, seed: j.seed, speed: j.speed, rec: await decodeRun(j.run) }); let k = 0; while (GM.on) { const q = GM.play.rec[GM.n]; if (!q) { gameDone(null); break; } gameTick(q); if (++k % 200 === 0) await new Promise(r => setTimeout(r)); } const got = scoreNow(), ok = matches(got, sc, lv); li.append(el('em', `${ok ? '✓' : '✗'} ${num({ sc: got, lv })}`)); li.style.background = ok ? '#e5f4ec' : '#fbe3e3'; if (!ok) ids.push(li.dataset.id); }
+  flatLeave(); $('lb').showModal(); $('lbNote').textContent = ids.length ? `npx wrangler d1 execute splash --remote --command "DELETE FROM runs WHERE id IN (${ids.map(i => `'${i}'`).join(',')})"` : '全部相符';
+}
+async function drawBoard(fresh, note) {
+  drawMine(note);
+  const g = TX.game, tabs = (id, key, list) => { const t = $(id); t.textContent = ''; for (const [v, n] of list) { const b = btn(n, () => { LB[key] = v; drawBoard(); }); b.setAttribute('aria-pressed', LB[key] === v); t.append(b); } };
+  tabs('lbMode', 'mode', [['clean', g.lbClean], ['dirty', g.lbDirty]]); tabs('lbFrom', 'from', [['flat', g.flat], ['vr', 'VR'], ['ai', g.aiTab]]); tabs('lbWhen', 'when', [['month', g.month], ['all', g.all]]);
+  const box = $('lbList'), key = JSON.stringify(LB); box.textContent = g.loading; let rows; try { rows = (await api(`/board?b=${LB.mode}-${LB.from}&p=${LB.when}`, null, fresh)).rows; } catch (e) { if (key === JSON.stringify(LB)) box.textContent = g.err.offline; return; } if (key !== JSON.stringify(LB)) return;
+  box.textContent = rows.length ? '' : g.empty; $('lbNote').textContent = LB.mode === 'clean' ? g.tie : g.tieD; const lv = LB.mode === 'dirty' ? DESTROY : 0;
+  if (new URLSearchParams(location.search).has('audit') && !$('lbAudit')) { const b = btn('核實', audit); b.id = 'lbAudit'; $('lbNote').after(b); }
+  rows.forEach((r, i) => { const li = el('li'), a = el('div'); Object.assign(li.dataset, { id: r.id, score: r.score, bowl: r.bowl }); a.append(el('b', r.name || g.anon), el('span', `${TX.bowls[r.bowl] ? TX.bowls[r.bowl][0] : ''} · ${g.sec(r.sec)}${lv ? ' · ' + g.area(r.extra) : ' · ' + g.hug(r.extra)}`)); li.append(el('i', i + 1), a, el('strong', num({ sc: r.score, lv })), btn(g.watch, async e => { const t = e.currentTarget; t.disabled = true; try { const j = await api('/replay?id=' + encodeURIComponent(r.id)); replay({ ...r, sc: r.score, lv, seed: j.seed, speed: j.speed, rec: await decodeRun(j.run) }); } catch (x) { t.textContent = '×'; } })); box.append(li); });
+}
+function openMenu() { const g = TX.game, m = $('gModes'); m.textContent = ''; $('gName').replaceChildren(nameRow()); g.lv.forEach((n, i) => { const b = btn(null, () => flatStart(i), i === 0 ? 'main' : ''); b.append(el('b', n), el('span', g.about[i])); m.append(b); }); $('gMenu').showModal(); }
+$('gPlay').onclick = openMenu; $('gBoard').onclick = openBoard; $('gQuit').onclick = flatLeave; $('gFast').onclick = () => { if (GM.play) { GM.play.fast = GM.play.fast === 4 ? 1 : 4; $('gFast').setAttribute('aria-pressed', GM.play.fast === 4); } }; $('gAgain').onclick = () => { if (GM.play) replay(GM.play.src); }; for (const d of ['lb', 'gMenu']) $(d).querySelector('.x').onclick = () => $(d).close();
 
 /* ---- 入、出 VR ---- */
 async function enterVR() {
   let ok = false; try { ok = await navigator.xr.isSessionSupported('immersive-vr'); } catch (e) {}
   if (!ok) { $('vrHint').showModal(); return; }
+  if (GM.flat) flatLeave();
   try {
     const session = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'] });
     vr.saved = { ...S }; vr.on = true; vr.text = ''; session.addEventListener('end', leaveVR);
-    S.view = 'vr'; rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); scene.add(rig); rig.add(camera); camera.position.set(0, 0, 0); camera.quaternion.identity(); room.visible = true; ring.visible = true; renderer.autoClear = true;
+    S.view = 'vr'; rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); scene.add(rig); rig.add(camera); camera.position.set(0, 0, 0); camera.quaternion.identity(); room.visible = panel.visible = true; ring.visible = true; renderer.autoClear = true;
     renderer.setScissorTest(false); renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); vrMode(true); await renderer.xr.setSession(session); drawPanel();
   } catch (e) { console.warn(e); if (vr.on) leaveVR(); $('vrHint').showModal(); }
 }
 function leaveVR() {
-  vr.on = false; vr.held = vr.grab = vr.job = null; renderer.xr.enabled = false; renderer.autoClear = false; room.visible = false; rig.remove(camera); scene.remove(rig); const b = S.bowl;
-  Object.assign(S, vr.saved, { free: null, bowl: b }); standG.children.forEach(m => { m.visible = m.castShadow = true; }); jet.length = 0; dk.fill(0); mapKey = ''; mapAt = 0; poseSeat(); aimAt(S.target || spotPoint(SPOTS[2])); changed(true); setRate(S.rate); applyCut();
+  gameStop(); GM.page = false; hudM.visible = false; const speed = S.speed; vr.on = false; vr.held = vr.grab = vr.job = null; renderer.xr.enabled = false; renderer.autoClear = false; room.visible = false; rig.remove(camera); scene.remove(rig); const b = S.bowl;
+  Object.assign(S, vr.saved, { free: null, bowl: b, speed }); standG.children.forEach(m => { m.visible = m.castShadow = true; }); jet.length = 0; dk.fill(0); mapKey = ''; mapAt = 0; poseSeat(); aimAt(S.target || spotPoint(SPOTS[2])); changed(true); setRate(S.rate); applyCut();
   for (const k of ['cut', 'heat', 'ghost']) $(k).setAttribute('aria-pressed', S[k]); setView(S.view); setTimeout(size, 60);
 }
 $('vr').onclick = enterVR; $('vrClose').onclick = () => $('vrHint').close();
@@ -1292,9 +1585,10 @@ const vrReady = () => navigator.xr && navigator.xr.isSessionSupported('immersive
 vrReady(); if (navigator.xr) navigator.xr.addEventListener('devicechange', vrReady);
 
 let last = 0;
-function loop(t, frame) { const dt = clamp((t - last) / 1000, .001, .033); last = t; if (vr.on) { if (frame && renderer.xr.isPresenting) vrFrame(dt, frame); return; } if (document.hidden || window.__hold) return; advance(dt); moveCamera(dt); render(); }
+function loop(t, frame) { const dt = clamp((t - last) / 1000, .001, .033); last = t; if (vr.on) { if (frame && renderer.xr.isPresenting) vrFrame(dt, frame); return; } if (document.hidden || window.__hold) return; frame2D(dt); }
+function frame2D(dt) { const mine = GM.flat && !GM.play; if (mine && GM.on) flatBody(dt); advance(dt); if (GM.play && GM.on) playFrame(); if (GM.flat) drawFlat(); if (!mine) moveCamera(dt); render(); }
 buildToilet(); size(); labels(); S.target = spotPoint(SPOTS[2]); aimAt(S.target); refresh(); setRate(S.rate); setView(S.view); Object.assign(orb, goal); renderer.setAnimationLoop(loop);
-window.__sim = { vr, vrFrame, press, rig, panel, vrButtons, pan, drawPanel, renderer, vrMode, S, count, advance, moveCamera, render, setTarget, setBowl, setView, spotPoint, SPOTS, refresh, get hit() { return hit; }, get peak() { return peakHold - D.waterY; }, get film() { return film.length; } };
+window.__sim = { vr, vrFrame, press, rig, panel, vrButtons, pan, drawPanel, renderer, vrMode, vrInput, solveAim, GM, gameStart, scene, showHist, hud, drawHud, F, camera, frame2D, flatStart, flatLeave, replay, encodeRun, decodeRun, gameAdvance, api, openBoard, openMenu, scoreNow, head, penalty, S, count, advance, moveCamera, render, setTarget, setBowl, setView, spotPoint, SPOTS, refresh, get hit() { return hit; }, get peak() { return peakHold - D.waterY; }, get film() { return film.length; } };
 }
 </script>
 </body>

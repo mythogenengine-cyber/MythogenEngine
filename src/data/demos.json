@@ -12,16 +12,16 @@
       "url": "/demo/splashback/",
       "image": "/demo/splashback/preview.jpg",
       "date": "2026-12-22",
-      "languages": "中文 / English / 日本語 / 한국어",
+      "languages": "中文 / English / 日本語 / 한국어 · VR (Meta Quest / HTC Vive)",
       "title": {
         "zh-Hant": "站立小便飛濺模擬器",
         "zh-HK": "企立小便彈尿模擬器",
         "en": "Standing Pee Splashback Simulator"
       },
       "summary": {
-        "zh-Hant": "站哪裡、身體轉幾度、瞄準哪一點，尿才濺得最少？3D 即時計算撞擊角度、斷珠與反彈，六款馬桶可選。",
-        "zh-HK": "企邊度、轉身幾多度、射邊一點先最少彈尿？3D 即時計撞擊角度、斷珠同反彈，有六款馬桶揀。",
-        "en": "Where to stand, how far to turn and what to aim at for the least splashback. Live 3D impact angles, stream breakup and rebound, with six toilet types."
+        "zh-Hant": "站哪裡、身體轉幾度、瞄準哪一點，尿才濺得最少？3D 即時計算撞擊角度、斷珠與反彈，六款馬桶可選，並可用 VR 頭盔親身站著試。",
+        "zh-HK": "企邊度、轉身幾多度、射邊一點先最少彈尿？3D 即時計撞擊角度、斷珠同反彈，有六款馬桶揀，仲可以戴 VR 頭盔自己企落去試。",
+        "en": "Where to stand, how far to turn and what to aim at for the least splashback. Live 3D impact angles, stream breakup and rebound, with six toilet types. Put on a VR headset to try it yourself at full scale."
       }
     }
   ]

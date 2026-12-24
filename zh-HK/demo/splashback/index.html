@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>站立小便飛濺模擬器 | Mythogen Engine</title>
 <meta name="description" content="互動 3D 模擬：站在馬桶前小便，站哪裡、身體轉幾度、瞄準哪一點，尿才濺得最少。即時顯示撞擊角度、斷珠與反彈。">
+<meta name="darkreader-lock">
 <link rel="canonical" href="https://mythogenengine.com/demo/splashback/">
 <link rel="icon" href="/img/favicon.ico">
 <meta property="og:type" content="website">
@@ -19,7 +20,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C089DF9NW5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-C089DF9NW5',{anonymize_ip:true});</script>
 <style>
-:root{color-scheme:light;--ink:#16302f;--dim:#5a706e;--line:#d3dcd8;--paper:#fbfcfa;--soft:#eef3f0;--tile:#2f6361;--deep:#1c4442;--pee:#d99a00;--ok:#1f8a5b;--mid:#c98a00;--bad:#c93a3a}
+:root{color-scheme:only light;--ink:#16302f;--dim:#5a706e;--line:#d3dcd8;--paper:#fbfcfa;--soft:#eef3f0;--tile:#2f6361;--deep:#1c4442;--pee:#d99a00;--ok:#1f8a5b;--mid:#c98a00;--bad:#c93a3a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--paper);color:var(--ink);font:15px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -44,6 +45,8 @@ b,.n{font-variant-numeric:tabular-nums}
 <body>
 <style>
 #top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:7px 16px;background:var(--deep);color:#fff}
+#vr{display:flex;align-items:center;gap:8px;margin-left:auto;min-height:40px;padding:4px 14px;background:none;border:1.5px solid #8fb5b0;color:#fff;font-weight:600}#vr:hover{background:#ffffff1c}#vr.ready{background:#ffc93a;border-color:#ffc93a;color:#1c1500}
+#vrHint{max-width:460px;border:0;border-radius:14px;padding:22px 24px;color:var(--ink);box-shadow:0 12px 50px #0008}#vrHint::backdrop{background:#0b2b2ab0}#vrHint h2{margin:0 0 10px;font-size:20px}#vrHint p{margin:8px 0}#vrHint code{display:block;padding:9px 12px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere;font-size:15px}
 #home{color:#fff;text-decoration:none;font-weight:600;padding:6px 0}#home:hover{text-decoration:underline}
 .lang{display:flex;align-items:center;gap:8px}.lang svg{flex:none}
 #langs{display:flex;gap:3px;background:#0f2e2c;border-radius:10px;padding:3px}
@@ -52,8 +55,10 @@ b,.n{font-variant-numeric:tabular-nums}
 </style>
 <header id="top">
   <a id="home" href="https://mythogenengine.com/demos">← Mythogen Engine</a>
+  <button id="vr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 17h-4l-2.6-3a1.9 1.9 0 0 0-2.8 0L8 17H4a1.5 1.5 0 0 1-1.500-1.500v-7A1.5 1.5 0 0 1 4 7z"/></svg><span data-t="vrEnter"></span></button>
   <div class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div id="langs" role="group" data-ta="langLabel"></div></div>
 </header>
+<dialog id="vrHint"><h2 data-t="vrT"></h2><p data-t="vrQuest"></p><p data-t="vrHtc"></p><code>mythogenengine.com/demo/splashback/</code><p data-t="vrNote"></p><button id="vrClose" class="main" data-t="vrOk"></button></dialog>
 <div id="app">
 <style>
 #left h1{font-size:21px;line-height:1.2;margin:0 0 12px}
@@ -99,6 +104,7 @@ b,.n{font-variant-numeric:tabular-nums}
 </section>
 
 <style>
+.bar,#lens,#tag,#err{z-index:1}
 #lens{position:absolute;right:12px;top:12px;width:min(34%,250px);aspect-ratio:1;border:3px solid #fff;border-radius:14px;box-shadow:0 3px 14px #0b2b2a66;pointer-events:none}
 #lens span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000c}
 .bar{position:absolute;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
@@ -159,6 +165,8 @@ summary{cursor:pointer;font-weight:600;min-height:32px}details p{margin:8px 0}
 const LANGS = { zh: ['zh-Hant', '中文'], en: ['en', 'English'], ja: ['ja', '日本語'], ko: ['ko', '한국어'] };
 const TEXT = {
 zh: {
+  vrEnter: "進入 VR", vrT: "用 VR 頭盔開啟", vrQuest: "Meta Quest：在頭盔內建的瀏覽器開啟下面的網址，再按「進入 VR」。", vrHtc: "HTC Vive：有線款先在電腦開啟 SteamVR，再用 Chrome 或 Edge 開啟本頁；Vive Focus 等一體機用頭盔內的瀏覽器開啟。", vrNote: "目前這個瀏覽器找不到可用的 VR 頭盔。", vrOk: "知道了",
+  vr: {"me": "自己站", "demo": "看示範", "best": "找最佳位置", "reset": "重設位置", "exit": "離開 VR", "angle": "撞擊角度", "out": "每 100 滴飛出", "helpMe": "手把放在腰前，對準馬桶按扳機，按得越深水壓越大。轉身、移位都用自己的身體。左搖桿移動，右搖桿轉向。", "helpDemo": "用扳機指著馬桶內瞄準。按住側面握把可以捉住假人：移手就移位，轉手腕或推搖桿就轉身。"},
   title: '站立小便飛濺模擬器', desc: '互動 3D 模擬：站在馬桶前小便，站哪裡、身體轉幾度、瞄準哪一點，尿才濺得最少。即時顯示撞擊角度、斷珠與反彈。',
   site: '程式示範', langLabel: '語言',
   hStand: '站位與轉身', mapAria: '俯視圖：拖人移位，拖圓點轉身，點馬桶內瞄準', ccw: '↺ 逆時針', cw: '順時針 ↻',
@@ -186,6 +194,8 @@ zh: {
     mid: a => `${a}°，開始反彈`, bad: a => `${a}°，正面撞壁`, cross: '你正斜射到對面那一側，角度會變大。站右射右、站左射左會好一些。', back: '後方的壁迎著水柱，角度一定大。改射側面靠前。', near: '站近同一側，讓水柱順著壁落下。', short: '尿速不夠，射不到那一點，落在較近的位置。' }
 },
 en: {
+  vrEnter: "Enter VR", vrT: "Open it in a VR headset", vrQuest: "Meta Quest: open the address below in the headset’s own browser, then press Enter VR.", vrHtc: "HTC Vive: for wired models, start SteamVR on the PC, then open this page in Chrome or Edge. For standalone models such as Vive Focus, use the browser in the headset.", vrNote: "This browser cannot find a VR headset right now.", vrOk: "Got it",
+  vr: {"me": "Do it yourself", "demo": "Watch the dummy", "best": "Find best spot", "reset": "Reset position", "exit": "Exit VR", "angle": "Impact angle", "out": "Escape per 100", "helpMe": "Hold the controller at your waist, point it at the toilet and squeeze the trigger; squeeze harder for more pressure. Step and turn with your own body. Left stick moves, right stick turns.", "helpDemo": "Point into the bowl and pull the trigger to aim. Hold the side grip to grab the dummy: move your hand to move it, twist your wrist or push the stick to turn it."},
   title: 'Standing Pee Splashback Simulator', desc: 'Interactive 3D simulation of peeing standing up: where to stand, how far to turn and what to aim at for the least splashback. Shows impact angle, stream breakup and rebound live.',
   site: 'Demos', langLabel: 'Language',
   hStand: 'Where you stand', mapAria: 'Top view: drag the person to move, drag the dot to turn, click inside the bowl to aim', ccw: '↺ Turn left', cw: 'Turn right ↻',
@@ -213,6 +223,8 @@ en: {
     mid: a => `${a}°: starting to bounce`, bad: a => `${a}°: hitting head-on`, cross: 'You are aiming across to the far side, which steepens the angle. Stand right and aim right, or stand left and aim left.', back: 'The back wall faces the stream, so the angle is always steep. Aim at the side, towards the front.', near: 'Stand nearer to that side so the stream runs down along the wall.', short: 'The stream is too slow to reach that point and lands short.' }
 },
 ja: {
+  vrEnter: "VR で見る", vrT: "VR ヘッドセットで開く", vrQuest: "Meta Quest：ヘッドセット内蔵のブラウザで下のアドレスを開き、「VR で見る」を押してください。", vrHtc: "HTC Vive：有線モデルは PC で SteamVR を起動してから、Chrome か Edge でこのページを開きます。Vive Focus などの一体型は、ヘッドセット内のブラウザで開いてください。", vrNote: "今のブラウザでは、使える VR ヘッドセットが見つかりません。", vrOk: "閉じる",
+  vr: {"me": "自分で立つ", "demo": "見本を見る", "best": "最適な位置", "reset": "位置を戻す", "exit": "VR を終了", "angle": "衝突角度", "out": "100滴中 外へ", "helpMe": "コントローラーを腰の前で構え、便器に向けてトリガーを引きます。深く引くほど勢いが増します。移動と向きは自分の体で。左スティックで移動、右スティックで回転。", "helpDemo": "便器の中を指してトリガーで狙います。側面のグリップを握ると人形をつかめます。手を動かすと移動、手首をひねるかスティックを倒すと回転します。"},
   title: '立って用を足すときの尿はねシミュレーター', desc: '立って小用を足すとき、どこに立ち、体を何度回し、どこを狙えば尿はねが一番少ないかを試せる 3D シミュレーター。衝突角度、水滴化、はね返りをリアルタイムで表示します。',
   site: 'デモ', langLabel: '言語',
   hStand: '立ち位置と体の向き', mapAria: '上から見た図：人をドラッグして移動、丸をドラッグして回転、便器の中をクリックして狙う', ccw: '↺ 左回り', cw: '右回り ↻',
@@ -240,6 +252,8 @@ ja: {
     mid: a => `${a}°、はね始める角度`, bad: a => `${a}°、正面からぶつかる`, cross: '反対側を斜めに狙っているため、角度が大きくなります。右に立つなら右、左に立つなら左を狙いましょう。', back: '奥の壁は尿を正面で受けるので、角度が必ず大きくなります。横の手前寄りを狙いましょう。', near: '同じ側に寄って立ち、壁に沿って落ちるようにしましょう。', short: '勢いが足りず、その点まで届かずに手前に落ちています。' }
 },
 ko: {
+  vrEnter: "VR로 보기", vrT: "VR 헤드셋으로 열기", vrQuest: "Meta Quest: 헤드셋에 있는 브라우저에서 아래 주소를 열고 \"VR로 보기\"를 누르세요.", vrHtc: "HTC Vive: 유선 모델은 PC에서 SteamVR을 켠 뒤 Chrome이나 Edge로 이 페이지를 여세요. Vive Focus 같은 독립형은 헤드셋 안의 브라우저로 여세요.", vrNote: "지금 이 브라우저에서는 사용할 수 있는 VR 헤드셋을 찾지 못했습니다.", vrOk: "확인",
+  vr: {"me": "직접 서기", "demo": "시범 보기", "best": "최적 위치", "reset": "위치 초기화", "exit": "VR 종료", "angle": "충돌 각도", "out": "100방울당 밖으로", "helpMe": "컨트롤러를 허리 앞에 들고 변기를 향해 트리거를 당기세요. 깊이 당길수록 세집니다. 이동과 회전은 직접 몸으로 하세요. 왼쪽 스틱은 이동, 오른쪽 스틱은 회전입니다.", "helpDemo": "변기 안을 가리키고 트리거로 조준하세요. 옆 그립을 쥐면 인형을 잡습니다. 손을 움직이면 이동하고, 손목을 돌리거나 스틱을 밀면 회전합니다."},
   title: '서서 소변 볼 때 튐 시뮬레이터', desc: '서서 소변을 볼 때 어디에 서고, 몸을 몇 도 돌리고, 어디를 조준해야 가장 적게 튀는지 시험해 보는 3D 시뮬레이터. 충돌 각도, 물방울 분리, 튐을 실시간으로 보여 줍니다.',
   site: '데모', langLabel: '언어',
   hStand: '서는 위치와 몸 방향', mapAria: '위에서 본 그림: 사람을 끌어 이동, 점을 끌어 회전, 변기 안을 눌러 조준', ccw: '↺ 반시계', cw: '시계 ↻',
@@ -291,8 +305,8 @@ document.getElementById('langs').addEventListener('click', e => {
 applyText();
 
 </script>
-<!-- three.js r128，放喺同一個資料夾，唔靠外面 CDN -->
-<script src="three.min.js"></script>
+<!-- three.js r128，放喺同一個資料夾，唔靠外面 CDN；用絕對路徑，網址尾有冇 / 都開到 -->
+<script src="/demo/splashback/three.min.js"></script>
 <script>
 {
 /* ============================================================
@@ -427,12 +441,14 @@ function wallHit(d, a, b) {
 /* ---- 企位：身體繞自己中軸轉，出口喺身前 12 cm，所以轉身時出口都會移位 ---- */
 const REACH = .12;
 function nozzle(S, d) {
+  if (S.free) return S.free;                       // VR：出口就係手把
   if (S.seated) return { x: 0, y: d.rimY - .035, z: d.top.f * .30, px: 0, pz: -.05 };
   const px = S.lat / 100, pz = d.top.f + RIM_W + S.dist / 100 + REACH, r = S.body * RAD;
   return { x: px + Math.sin(r) * REACH, y: S.tall / 100 * .465, z: pz - Math.cos(r) * REACH, px, pz };
 }
 const heading = S => S.seated ? 180 : S.body;      // 企：面向水箱；坐：背住水箱
 function launch(S) {
+  if (S.free) return { x: S.free.dx * S.speed, y: S.free.dy * S.speed, z: S.free.dz * S.speed };
   const y = (heading(S) + S.aim) * RAD, p = S.pitch * RAD, c = Math.cos(p) * S.speed;
   return { x: Math.sin(y) * c, y: Math.sin(p) * S.speed, z: -Math.cos(y) * c };
 }
@@ -799,12 +815,12 @@ const stainMax = 900, stainM = new THREE.InstancedMesh(new THREE.CircleGeometry(
 let si = 0; const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), ZA = new THREE.Vector3(0, 0, 1), YA = new THREE.Vector3(0, 1, 0);
 function stain(x, y, z, n, r) { V1.set(n.x, n.y, n.z); Q4.setFromUnitVectors(ZA, V1); M4.compose(V2.set(x + n.x * .0015, y + n.y * .0015, z + n.z * .0015), Q4, V3.set(r, r, r)); stainM.setMatrixAt(si, M4); si = (si + 1) % stainMax; stainM.count = Math.max(stainM.count, si); stainM.instanceMatrix.needsUpdate = true; }
 
-function nowSpeed() { if (!S.taper) return S.speed; const w = .5 + .5 * Math.sin(simT * 2.6), q = .5 + .5 * Math.sin(simT * 17); return S.speed * clamp(.22 + .78 * w - .18 * q * (1 - w), .15, 1); }
+function nowSpeed() { if (S.free) return S.speed * S.free.flow; if (!S.taper) return S.speed; const w = .5 + .5 * Math.sin(simT * 2.6), q = .5 + .5 * Math.sin(simT * 17); return S.speed * clamp(.22 + .78 * w - .18 * q * (1 - w), .15, 1); }
 function step(dt) {
   simT += dt;
   // 出口噴出：每段波長 4.5 倍水柱直徑，分 SUB 份
   const sp = nowSpeed(), O = nozzle(S, D), v = launch({ ...S, speed: sp }), rate = Math.max(sp, .5) / (JET_R * 9) * SUB;
-  phase += dt * rate; const nE = Math.floor(phase); phase -= nE; const tb = breakLen(sp) / Math.max(sp, .4);
+  phase += dt * rate; let nE = Math.floor(phase); phase -= nE; if (S.free && sp < .1) nE = 0; const tb = breakLen(sp) / Math.max(sp, .4);
   for (let i = 0; i < nE; i++) jet.push({ ox: O.x, oy: O.y, oz: O.z, vx: v.x, vy: v.y, vz: v.z, t: dt * (1 - (i + 1) / nE), k: seq++ % SUB, tb: tb * rnd(.9, 1.1), x: O.x, y: O.y, z: O.z, dead: false, e: epoch });
   for (const p of jet) {
     if (p.dead) continue; p.t += dt; const a = { x: p.x, y: p.y, z: p.z }, b = { x: p.ox + p.vx * p.t, y: p.oy + p.vy * p.t - .5 * G * p.t * p.t, z: p.oz + p.vz * p.t };
@@ -818,7 +834,7 @@ function step(dt) {
     dv[j] *= dg; dv[j + 1] = dv[j + 1] * dg - G * dt; dv[j + 2] *= dg;
     const a = { x: dp[j], y: dp[j + 1], z: dp[j + 2] }, b = { x: a.x + dv[j] * dt, y: a.y + dv[j + 1] * dt, z: a.z + dv[j + 2] * dt };
     dp[j] = b.x; dp[j + 1] = b.y; dp[j + 2] = b.z; if (b.y > peakNow && de[i] === epoch) peakNow = b.y;
-    if (b.z > .12 && hitsMan(b.x, b.y, b.z)) { dk[i] = 0; if (de[i] !== epoch) continue; count.man++; V1.set(b.x - man.position.x, .0001, b.z - man.position.z).normalize(); stain(b.x, b.y, b.z, V1, .003); continue; }
+    if (b.z > .12 && hitsMan(b.x, b.y, b.z)) { dk[i] = 0; if (de[i] !== epoch) continue; count.man++; if (S.free) continue; V1.set(b.x - man.position.x, .0001, b.z - man.position.z).normalize(); stain(b.x, b.y, b.z, V1, .003); continue; }
     if (da[i] < .003) continue;
     const H = hitTest(D, a, b); if (H) { dk[i] = 0; if (de[i] === epoch) land(H, dr[i]); } else if (da[i] > 2.5) dk[i] = 0;
   }
@@ -856,7 +872,7 @@ function drawFluid() {
   // 水柱：由出口開始，愈近斷珠點波浪愈深
   const P = tubeG.attributes.position.array, N = tubeG.attributes.normal.array, O = nozzle(S, D), v0 = launch(S); let n = 0; const px = [];
   if (nowSpeed() > .1) px.push({ x: O.x, y: O.y, z: O.z, r: JET_R * FAT * .9, vx: v0.x, vy: v0.y, vz: v0.z });
-  for (let i = jet.length - 1; i >= 0 && px.length < RMAX - 1; i--) { const p = jet[i]; if (p.t > p.tb || p.dead) break; const e = .93 * Math.exp((p.t / p.tb - 1) * 3.6); px.push({ x: p.x, y: p.y, z: p.z, r: JET_R * FAT * Math.max(.05, 1 + e * Math.cos(p.k / SUB * TAU)), vx: p.vx, vy: p.vy - G * p.t, vz: p.vz }); }
+  for (let i = jet.length - 1; i >= 0 && px.length < RMAX - 1; i--) { const p = jet[i]; if (p.t > p.tb || p.dead) break; const c = px[px.length - 1]; if (c && Math.hypot(c.x - p.x, c.y - p.y, c.z - p.z) > .06) break; const e = .93 * Math.exp((p.t / p.tb - 1) * 3.6); px.push({ x: p.x, y: p.y, z: p.z, r: JET_R * FAT * Math.max(.05, 1 + e * Math.cos(p.k / SUB * TAU)), vx: p.vx, vy: p.vy - G * p.t, vz: p.vz }); }
   for (const q of px) {
     V1.set(q.vx, q.vy, q.vz).normalize(); V2.set(1, 0, 0).addScaledVector(V1, -V1.x).normalize(); V3.crossVectors(V1, V2);
     for (let j = 0; j < RSEG; j++) { const a = j / RSEG * TAU, c = Math.cos(a), s = Math.sin(a), k = (n * RSEG + j) * 3; for (let m = 0; m < 3; m++) { const u = V2.getComponent(m) * c + V3.getComponent(m) * s; N[k + m] = u; P[k + m] = (m ? m === 1 ? q.y : q.z : q.x) + u * q.r; } } n++;
@@ -1040,7 +1056,7 @@ function labels() {
   SPOTS.forEach(s => { $('p_' + s.id).firstChild.textContent = TX.spots[s.id]; }); for (const [k] of SL) $('l_' + k).textContent = TX.sl[k]; for (const k in BOWLS) $('b_' + k).textContent = TX.bowls[k][0];
   [...$('cams').children].forEach((b, i) => { b.textContent = TX.cams[i]; }); [...$('rates').children].forEach((b, i) => { b.textContent = TX.rates[i]; });
 }
-onLang = () => { labels(); refresh(); stats(); };
+onLang = () => { labels(); refresh(); stats(); vr.text = ''; };
 const peaks = new Float32Array(110);
 function drawAlpha() {
   const c = $('alpha'), r = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d'); if (!w) return; if (c.width !== Math.round(w * r)) { c.width = w * r; c.height = h * r; } g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); if (!hit) return;
@@ -1057,8 +1073,9 @@ function drawPeak() {
   const y = v => h - 4 - clamp(v / .42, 0, 1) * (h - 8), ry = y(D.rimY - D.waterY); g.strokeStyle = '#c93a3a'; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(0, ry); g.lineTo(w, ry); g.stroke(); g.setLineDash([]); g.fillStyle = '#a52d2d'; g.font = '13px system-ui'; g.fillText(TX.rimLine, 6, ry - 5);
   g.strokeStyle = '#2f6361'; g.lineWidth = 2; g.beginPath(); peaks.forEach((v, i) => g.lineTo(i / 109 * w, y(v))); g.stroke();
 }
-let uiT = 0, pkT = 0, mapDirty = true;
+let uiT = 0, pkT = 0, mapDirty = true, filmWait = 0;
 function refresh() {
+  if (vr.on) return vrRefresh();
   if (mapKey !== (mapKey = [S.bowl, S.seated, S.lat, S.dist, S.body, S.tall, S.speed].join())) mapAt = 0;
   hit = trace(D, nozzle(S, D), launch(S), .003); poseMan(); renderer.shadowMap.needsUpdate = true;
   const f = v => v > 0 ? '+' + v : '' + v; for (const [k, , , , u] of SL) { $('s_' + k).value = S[k]; $('o_' + k).textContent = (k === 'body' || k === 'aim' || k === 'lat' ? f(+S[k].toFixed(0)) : k === 'speed' ? S[k].toFixed(2) : S[k].toFixed(0)) + u; }
@@ -1079,7 +1096,7 @@ function stats() {
 /* ============================================================
    10. 主循環
    ============================================================ */
-function size() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; }
+function size() { if (vr.on) return; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(w, h, false); camera.aspect = w / h; }
 const ro = new ResizeObserver(() => { size(); dirty = true; }); ro.observe(stage); ro.observe(mc);
 function render() {
   const w = stage.clientWidth, h = stage.clientHeight, L = $('lens'), lx = L.offsetLeft + 3, ly = L.offsetTop + 3, lw = L.clientWidth;
@@ -1094,17 +1111,190 @@ function render() {
 }
 function advance(dt) {
   if (dirty) refresh();
-  if (mapAt < MAP_P * MAP_H) {   // 角度地圖分段計，唔阻畫面
-    const O = nozzle(S, D), t = performance.now(); while (mapAt < MAP_P * MAP_H && performance.now() - t < 6) { map[mapAt] = mapCell(S, D, O, mapAt % MAP_P, mapAt / MAP_P | 0); mapAt++; }
+  if (mapAt < MAP_P * MAP_H && (!vr.on || S.heat)) {   // 角度地圖分段計，唔阻畫面
+    const O = nozzle(S, D), t = performance.now(); while (mapAt < MAP_P * MAP_H && performance.now() - t < (vr.on ? 1.5 : 6)) { map[mapAt] = mapCell(S, D, O, mapAt % MAP_P, mapAt / MAP_P | 0); mapAt++; }
     for (let k = 0; k < MAP_P * MAP_H; k++) { V4.set(colorOf(map[k])); heatPx[k * 4] = V4.r * 255; heatPx[k * 4 + 1] = V4.g * 255; heatPx[k * 4 + 2] = V4.b * 255; heatPx[k * 4 + 3] = map[k] < 0 ? 90 : 255; } heatTex.needsUpdate = true;
   }
-  const sd = dt * S.rate; peakNow = 0; if (sd > 0) { const n = Math.max(1, Math.ceil(sd / STEP)); for (let i = 0; i < n; i++) step(sd / n); stepFilm(sd); peakHold = Math.max(peakNow, peakHold - sd * .12); pkT += sd; if (pkT > .02) { pkT = 0; peaks.copyWithin(0, 1); peaks[109] = Math.max(0, peakNow - D.waterY); } }
-  drawFluid(); if (mapDirty) { mapDirty = mapAt < MAP_P * MAP_H; drawMap(); } if ((uiT += dt) > .2) { uiT = 0; stats(); }
+  const sd = dt * S.rate; peakNow = 0; if (sd > 0) { const n = Math.max(1, Math.ceil(sd / (vr.on ? .0045 : STEP))), f1 = S.free, f0 = f1 && freeFrom; for (let i = 0; i < n; i++) { if (f0) { S.free = { ...f1 }; for (const k of ['x', 'y', 'z', 'dx', 'dy', 'dz', 'flow']) S.free[k] = lerp(f0[k], f1[k], (i + 1) / n); } step(sd / n); } if (f1) S.free = f1;
+    if (!vr.on) stepFilm(sd); else if ((filmWait += sd, vr.tick % 2)) { stepFilm(filmWait); filmWait = 0; } peakHold = Math.max(peakNow, peakHold - sd * .12); pkT += sd; if (pkT > .02) { pkT = 0; peaks.copyWithin(0, 1); peaks[109] = Math.max(0, peakNow - D.waterY); } }
+  drawFluid(); if (vr.on) return; if (mapDirty) { mapDirty = mapAt < MAP_P * MAP_H; drawMap(); } if ((uiT += dt) > .2) { uiT = 0; stats(); }
 }
+/* ============================================================
+   11. VR（WebXR）：Meta Quest、HTC Vive 等。同一個場景、同一套物理。
+   自己企：手把 = 出口同方向，扳機 = 水壓，身體位置跟頭盔。
+   睇示範：扳機瞄準，側鍵（握把）捉住假人移位、轉身。
+   ============================================================ */
+const vr = { on: false, me: true, saved: null, place: true, hands: [], held: null, grab: null, job: null, yaw: 0, tick: 0, text: '', hover: '', legs: 0 };
+const rig = new THREE.Group(), room = new THREE.Group(); room.visible = false; scene.add(room);
+{ // 望轉頭都有牆同天花；全部單面，平面版睇唔到
+  const back = new THREE.Mesh(wallM.geometry, wallM.material); back.position.set(0, 1.5, 2.9); back.rotation.y = Math.PI;
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: hx(0xe8eeea), roughness: .9 })); top.position.set(0, 2.6, 1); top.rotation.x = Math.PI / 2;
+  const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .5), new THREE.MeshBasicMaterial({ color: 0xffffff })); lamp.position.set(0, 2.595, 1); lamp.rotation.x = Math.PI / 2; room.add(back, top, lamp);
+}
+const canvasPlane = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return { c, g: c.getContext('2d'), t }; };
+const FONT = 'system-ui,"Noto Sans CJK TC","Noto Sans TC","PingFang TC",sans-serif';
+
+/* ---- 資訊板：VR 入面睇唔到 HTML，所以畫喺一塊板上面 ---- */
+const PW = 1024, PH = 860, pan = canvasPlane(PW, PH), panel = new THREE.Mesh(new THREE.PlaneGeometry(.90, .90 * PH / PW), new THREE.MeshBasicMaterial({ map: pan.t, toneMapped: false }));
+panel.position.set(-.82, 1.42, -.17); panel.rotation.y = .52; room.add(panel);
+const vrButtons = () => {
+  const x = TX.vr, row = (y, a) => { const n = a.length, w = (PW - 48 - (n - 1) * 12) / n; return a.map((b, i) => ({ id: b[0], label: b[1], on: b[2], x: 24 + i * (w + 12), y, w, h: 72 })); };
+  return [...row(338, [['me', x.me, vr.me], ['demo', x.demo, !vr.me]]), ...row(422, [['prev', '‹'], ['next', `${TX.bowls[S.bowl][0]}  ›`]]).map((b, i) => (i ? { ...b, x: 144, w: PW - 168 } : { ...b, w: 108 })),
+    ...row(506, RATES.map((r, i) => ['rate' + i, TX.rates[i], S.rate === r])), ...row(590, [['cut', TX.cut, S.cut], ['heat', TX.heat, S.heat], ['wash', TX.wash]]), ...row(674, [...(vr.me ? [] : [['best', x.best]]), ['reset', x.reset], ['exit', x.exit]])];
+};
+function wrapText(g, s, x, y, w, lh, max) {
+  const parts = s.match(/[\u3000-\u9fff\uff00-\uffef][、。，；：！？）」]*|[^\s\u3000-\u9fff\uff00-\uffef]+[、。，；：！？）」]*\s*|\s+/g) || []; let line = '', n = 0;
+  for (const p of parts) { if (g.measureText(line + p).width > w && line) { g.fillText(line, x, y + n * lh); line = p.trimStart(); if (++n >= max) return; } else line += p; } g.fillText(line, x, y + n * lh);
+}
+function drawPanel() {
+  const n = Math.max(1, count.drops) / 100, out = count.rim + count.lid + count.floor + count.man, q = v => count.drops < 25 ? '…' : v / n < 10 ? (v / n).toFixed(1) : String(Math.round(v / n));
+  const [lv, head, body] = verdict(), al = !hit ? '–' : hit.alpha.toFixed(0) + '°', up = Math.max(0, (peakHold - D.waterY) * 100).toFixed(0) + ' cm', B = vrButtons();
+  const key = [lang, lv, head, body, al, up, q(out), q(count.man), vr.hover, B.map(b => b.label + b.on)].join('|'); if (key === vr.text) return; vr.text = key;
+  const g = pan.g, col = { ok: '#1f8a5b', mid: '#9a6a00', bad: '#c93a3a' }; g.fillStyle = '#fbfcfa'; g.fillRect(0, 0, PW, PH); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = col[lv]; g.fillRect(0, 0, PW, 186); g.fillStyle = '#fff'; g.font = `700 44px ${FONT}`; g.fillText(head, 28, 62, PW - 56); g.font = `27px ${FONT}`; wrapText(g, body, 28, 104, PW - 56, 34, 3);
+  [[al, TX.vr.angle], [up, TX.hHigh], [q(out), TX.vr.out], [q(count.man), TX.cMan]].forEach(([v, l], i) => { const x = 28 + i * 248; g.fillStyle = '#16302f'; g.font = `700 54px ${FONT}`; g.fillText(v, x, 256, 232); g.fillStyle = '#5a706e'; g.font = `23px ${FONT}`; g.fillText(l, x, 296, 232); });
+  for (const b of B) { const h = vr.hover === b.id; g.fillStyle = b.on ? '#1c4442' : h ? '#ffe9a8' : '#eaf0ed'; g.fillRect(b.x, b.y, b.w, b.h); if (h) { g.strokeStyle = '#d99a00'; g.lineWidth = 5; g.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); } g.fillStyle = b.on ? '#fff' : '#16302f'; g.font = `600 30px ${FONT}`; g.textAlign = 'center'; g.fillText(b.label, b.x + b.w / 2, b.y + 47, b.w - 20); g.textAlign = 'left'; }
+  g.fillStyle = '#16302f'; g.font = `25px ${FONT}`; wrapText(g, vr.me ? TX.vr.helpMe : TX.vr.helpDemo, 28, 784, PW - 56, 32, 3); pan.t.needsUpdate = true;
+}
+function press(id) {
+  if (id === 'me' || id === 'demo') vrMode(id === 'me');
+  else if (id === 'prev' || id === 'next') { const k = Object.keys(BOWLS), i = k.indexOf(S.bowl); setBowl(k[(i + (id === 'next' ? 1 : k.length - 1)) % k.length]); }
+  else if (id.startsWith('rate')) setRate(RATES[+id.slice(4)]);
+  else if (id === 'cut' || id === 'heat') { S[id] = !S[id]; applyCut(); }
+  else if (id === 'wash') $('wash').onclick();
+  else if (id === 'best') vr.job = { i: 0, k: 0, best: null, m: new Float32Array(MAP_P * MAP_H), sgn: S.lat < 0 ? -1 : 1 };
+  else if (id === 'reset') vr.place = true;
+  else if (id === 'exit') renderer.xr.getSession().end();
+  vr.text = '';
+}
+/* 搵最佳位分開好多幀計，頭盔畫面先唔會窒 */
+function runBest() {
+  const J = vr.job, t = performance.now(), L = [0, 5, 10, 14]; if (!J) return; const T = { ...S, lat: L[J.i] * J.sgn, body: 0, seated: false, free: null }, O = nozzle(T, D);
+  while (J.k < MAP_P * MAP_H) { J.m[J.k] = mapCell(T, D, O, J.k % MAP_P, J.k / MAP_P | 0); J.k++; if (performance.now() - t > 2.5) return; }
+  const b = bestSpot(J.m); if (b && (!J.best || b.cost < J.best.cost - .3)) J.best = { ...b, lat: T.lat }; J.k = 0; if (++J.i < L.length) return; vr.job = null;
+  if (J.best) { S.lat = J.best.lat; S.body = 0; setTarget(bowlPoint(D, J.best.i / MAP_P * TAU, lerp(D.hW, .985, (J.best.j + .5) / MAP_H))); }
+}
+
+/* ---- 落點角度標籤、預測弧線 ---- */
+const lab = canvasPlane(256, 112), label3 = new THREE.Sprite(new THREE.SpriteMaterial({ map: lab.t, depthTest: false, transparent: true, toneMapped: false })); label3.scale.set(.094, .041, 1); label3.renderOrder = 12; room.add(label3); let labKey = '';
+const arc = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(31 * 3), 3)), new THREE.LineBasicMaterial({ color: 0xffd24a, transparent: true, opacity: .55, depthWrite: false })); arc.frustumCulled = false; room.add(arc);
+function drawLabel() {
+  label3.visible = !!hit; if (!hit) return; const w = hit.type === 'water', t = w ? TX.tagWater : hit.alpha.toFixed(0) + '°', c = w || hit.alpha > 45 ? '#c93a3a' : hit.alpha > 30 ? '#9a6a00' : '#1f8a5b';
+  if (labKey !== (labKey = t + c)) { const g = lab.g; g.clearRect(0, 0, 256, 112); g.fillStyle = c; g.beginPath(); g.moveTo(24, 4); g.arcTo(252, 4, 252, 108, 22); g.arcTo(252, 108, 4, 108, 22); g.arcTo(4, 108, 4, 4, 22); g.arcTo(4, 4, 252, 4, 22); g.fill(); g.fillStyle = '#fff'; g.font = `700 70px ${FONT}`; g.textAlign = 'center'; g.fillText(t, 128, 82, 236); lab.t.needsUpdate = true; }
+  { const k = clamp(Math.hypot(head.p.x - hit.x, head.p.y - hit.y, head.p.z - hit.z), .4, 2.2) * .115; label3.scale.set(k, k * .4375, 1); }
+  label3.position.set(hit.x + hit.n.x * .05, hit.y + hit.n.y * .05 + .045, hit.z + hit.n.z * .05);
+}
+function drawArc(show) {
+  arc.visible = show && !!hit; if (!arc.visible) return; const O = nozzle(S, D), v = launch(S), A = arc.geometry.attributes.position; for (let i = 0; i <= 30; i++) { const t = hit.t * i / 30; A.setXYZ(i, O.x + v.x * t, O.y + v.y * t - .5 * G * t * t, O.z + v.z * t); } A.needsUpdate = true;
+}
+
+/* ---- 手把 ---- */
+for (let i = 0; i < 2; i++) {
+  const c = renderer.xr.getController(i), body = new THREE.Mesh(new THREE.CylinderGeometry(.013, .016, .10, 18), new THREE.MeshStandardMaterial({ color: hx(0x2b3a3a), roughness: .5 })), tip = new THREE.Mesh(new THREE.CylinderGeometry(.006, .010, .022, 18), new THREE.MeshStandardMaterial({ color: hx(0xf0a60a), roughness: .3 }));
+  body.rotation.x = tip.rotation.x = -Math.PI / 2; body.position.z = .035; tip.position.z = -.026;
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -.04), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .8 })); line.visible = false; c.add(body, tip, line); rig.add(c);
+  const h = { c, line, src: null, down: false, was: false, squeeze: false, snapped: false, p: new THREE.Vector3(), d: new THREE.Vector3(), over: null }; vr.hands.push(h);
+  c.addEventListener('connected', e => { h.src = e.data; }); c.addEventListener('disconnected', () => { h.src = null; h.down = h.squeeze = false; if (vr.held === h) vr.held = null; if (vr.grab && vr.grab.h === h) vr.grab = null; });
+  c.addEventListener('selectstart', () => { h.down = true; }); c.addEventListener('selectend', () => { h.down = false; }); c.addEventListener('squeezestart', () => { h.squeeze = true; }); c.addEventListener('squeezeend', () => { h.squeeze = false; });
+}
+const buzz = (h, v, ms) => { const a = h && h.src && h.src.gamepad && h.src.gamepad.hapticActuators; if (a && a[0] && a[0].pulse) a[0].pulse(v, ms); };
+const trigger = h => { const b = h.src && h.src.gamepad && h.src.gamepad.buttons[0]; return h.down ? Math.max(.3, b && b.value > 0 ? b.value : 1) : 0; };
+
+/* ---- 企位、模式 ---- */
+const head = { p: new THREE.Vector3(), l: new THREE.Vector3(), q: new THREE.Quaternion(), yaw: 0, ly: 0 }, UP = new THREE.Vector3(0, 1, 0);
+const yawOf = q => { V1.set(0, 0, -1).applyQuaternion(q); V2.set(0, 1, 0).applyQuaternion(q); return Math.atan2(V1.x - V2.x * V1.y, -(V1.z - V2.z * V1.y)); };   // 望低頭都分得清面向邊
+function placeRig(x, z, yaw) {   // 令頭盔而家個位置變成場景入面 (x, z)，面向 yaw
+  rig.rotation.y = head.ly - yaw; rig.position.y = head.l.y < 1.25 ? 1.62 - head.l.y : 0;   // 坐住玩就補返高度
+  V1.set(head.l.x, 0, head.l.z).applyAxisAngle(UP, rig.rotation.y); rig.position.x = x - V1.x; rig.position.z = z - V1.z; rig.updateMatrixWorld(true);
+}
+function vrMode(me) {
+  vr.me = me; vr.held = vr.grab = vr.job = null; S.seated = false; poseSeat(); jet.length = 0; dk.fill(0);
+  if (me) { S.cut = false; S.rate = 1; S.free = { x: 0, y: 1, z: .4, px: 0, pz: .5, dx: 0, dy: -.5, dz: -.86, flow: 0 }; }
+  else { S.free = null; S.cut = true; S.rate = .25; Object.assign(S, { lat: 9, dist: 6, body: 0, tall: 172 }); aimAt(S.target = spotPoint(SPOTS[2])); }
+  standG.children.forEach(m => { const leg = m.material === manMat.pants || m.material === manMat.shoe; m.visible = !me || leg; m.castShadow = !me; });
+  panel.position.z = me ? -.17 : -.36; panel.rotation.y = me ? .52 : 0;
+  vr.place = true; setRate(S.rate); changed(true); applyCut();
+}
+function vrRefresh() {   // 平面版嘅 refresh() 會改一大堆 HTML，頭盔入面唔需要
+  if (!vr.me) { hit = trace(D, nozzle(S, D), launch(S), .003); poseMan(); drawGizmo(); if (!vr.grab || vr.tick % 3 === 0) renderer.shadowMap.needsUpdate = true; }
+  dirty = false;
+}
+const ray2 = new THREE.Raycaster();
+function overPanel(h) {
+  ray2.set(h.p, h.d); const k = ray2.intersectObject(panel, false)[0]; if (!k) return null; const x = k.uv.x * PW, y = (1 - k.uv.y) * PH, b = vrButtons().find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+  return { dist: k.distance, id: b ? b.id : '' };
+}
+function vrInput(dt) {
+  const q = new THREE.Quaternion(); vr.hover = '';
+  for (const h of vr.hands) {
+    if (!h.src) { h.line.visible = false; continue; }
+    h.c.updateMatrixWorld(true); h.p.setFromMatrixPosition(h.c.matrixWorld); q.setFromRotationMatrix(M4.extractRotation(h.c.matrixWorld)); h.d.set(0, 0, -1).applyQuaternion(q);
+    h.over = vr.held === h ? null : overPanel(h); if (h.over && h.over.id) vr.hover = h.over.id;
+    const start = h.down && !h.was; h.was = h.down;
+    if (start && h.over) { if (h.over.id) { buzz(h, .4, 25); press(h.over.id); if (!vr.on) return; } h.used = true; }
+    else if (start) { h.used = false; vr.held = h; if (vr.me) changed(true); }
+    if (!h.down && vr.held === h) vr.held = null;
+    // 示範模式：扳機指住盆內就瞄嗰點
+    let len = h.over ? h.over.dist : .9; h.line.visible = !!h.over || !vr.me;
+    if (!vr.me && !h.over && (vr.held === h ? vr.tick % 3 === 0 : false)) { ray2.set(h.p, h.d); for (const k of ray2.intersectObjects([bowlPick, water], false)) { const p = k.point; if (S.cut && k.object === bowlPick && p.x * cutSide > .001 && p.y > D.waterY) continue; if (k.object === bowlPick && p.y < D.waterY) continue; setTarget({ x: p.x, y: p.y, z: p.z }); break; } }
+    h.line.scale.z = len;
+    // 握把：隔空捉住假人
+    if (!vr.me && h.squeeze && !vr.grab) { vr.grab = { h, x: h.p.x, z: h.p.z, a: Math.atan2(h.d.x, -h.d.z), lat: S.lat, dist: S.dist, body: S.body }; buzz(h, .5, 40); }
+    if (vr.grab && vr.grab.h === h && !h.squeeze) { vr.grab = null; renderer.shadowMap.needsUpdate = true; }
+    // 搖桿／觸控板：左手行，右手轉。捉住假人嗰隻手就轉假人
+    const gp = h.src.gamepad, ax = gp ? gp.axes : [], pad = gp && gp.axes.length < 4, live = !pad || (gp.buttons[2] && gp.buttons[2].pressed), X = live ? (pad ? ax[0] : ax[2]) || 0 : 0, Y = live ? (pad ? ax[1] : ax[3]) || 0 : 0;
+    if (vr.grab && vr.grab.h === h) { if (Math.abs(X) > .2) vr.grab.body = clamp(vr.grab.body + X * 70 * dt, -90, 90); }
+    else if (h.src.handedness === 'left') { if (Math.hypot(X, Y) > .2) { V1.set(X, 0, Y).applyAxisAngle(UP, -head.yaw).multiplyScalar(1.1 * dt); rig.position.x = clamp(rig.position.x + V1.x, -3, 3); rig.position.z = clamp(rig.position.z + V1.z, -3, 4); } }
+    else if (Math.abs(X) > .6) { if (!h.snapped) { h.snapped = true; const y0 = rig.position.y; placeRig(head.p.x, head.p.z, head.yaw + Math.sign(X) * Math.PI / 6); rig.position.y = y0; } } else if (Math.abs(X) < .3) h.snapped = false;
+  }
+  const g = vr.grab; if (g) { let a = Math.atan2(g.h.d.x, -g.h.d.z) - g.a; a = Math.atan2(Math.sin(a), Math.cos(a)) / RAD; const n = { lat: clamp(g.lat + (g.h.p.x - g.x) * 100, -35, 35), dist: clamp(g.dist + (g.h.p.z - g.z) * 100, 0, 40), body: clamp(g.body + a, -90, 90) }; if (Math.abs(n.lat - S.lat) + Math.abs(n.dist - S.dist) + Math.abs(n.body - S.body) > .15) { Object.assign(S, n); changed(true); } }
+}
+let freeFrom = null, manWas = 0;
+function vrBody(dt) {   // 自己企：頭盔 → 腳同褲嘅位置；手把 → 水柱
+  let e = head.yaw - vr.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); vr.yaw += e * (1 - Math.exp(-6 * dt));
+  man.visible = true; const sx = Math.sin(vr.yaw), sz = -Math.cos(vr.yaw); man.position.set(head.p.x - sx * .09, 0, head.p.z - sz * .09); man.rotation.y = -vr.yaw; S.body = vr.yaw / RAD; S.tall = clamp(head.p.y / .94 * 100, 120, 205); man.scale.setScalar(S.tall / 172);
+  const h = vr.held || vr.hands.find(k => k.src && k.src.handedness === 'right') || vr.hands.find(k => k.src), f = { ...S.free };
+  if (h) { Object.assign(f, { x: h.p.x + h.d.x * .04, y: h.p.y + h.d.y * .04, z: h.p.z + h.d.z * .04, dx: h.d.x, dy: h.d.y, dz: h.d.z }); }
+  const want = vr.held && !vr.held.used ? trigger(vr.held) : 0; f.flow = lerp(S.free.flow, want, 1 - Math.exp(-14 * dt)); if (f.flow < .06 && !want) f.flow = 0; f.px = man.position.x; f.pz = man.position.z;
+  freeFrom = S.free; S.free = f; const aim = f.flow > .05 ? { ...S, speed: S.speed * f.flow } : S; hit = h ? trace(D, f, launch(aim), .006) : null; drawGizmo(); drawArc(f.flow === 0);
+  if (f.flow > 0 && vr.tick % 9 === 0) { if (count.man > manWas) buzz(h, .7, 60); else if (hit && !['wall', 'water'].includes(hit.type)) buzz(h, .35, 40); } if (vr.tick % 9 === 0) manWas = count.man;
+}
+function vrFrame(dt, frame) {
+  const pose = frame.getViewerPose(renderer.xr.getReferenceSpace()); if (!pose) return; vr.tick++;
+  const p = pose.transform.position, o = pose.transform.orientation; head.l.set(p.x, p.y, p.z); head.q.set(o.x, o.y, o.z, o.w); head.ly = yawOf(head.q);
+  if (vr.place) { vr.place = false; if (vr.me) placeRig(.06, D.top.f + RIM_W + .26, 0); else placeRig(-.95, .95, .82); vr.yaw = 0; }
+  rig.updateMatrixWorld(true); head.p.copy(head.l).applyMatrix4(rig.matrixWorld); head.yaw = head.ly - rig.rotation.y;
+  vrInput(dt); if (!vr.on) return; if (vr.me) vrBody(dt); else arc.visible = false; runBest();
+  const cs = head.p.x > .05 ? 1 : head.p.x < -.05 ? -1 : cutSide; if (cs !== cutSide) { cutSide = cs; applyCut(); }
+  if (S.heat && vr.me && mapAt >= MAP_P * MAP_H) { const k = [S.bowl, ...['x', 'y', 'z'].map(a => Math.round(S.free[a] / .04))].join(); if (k !== mapKey) { mapKey = k; mapAt = 0; } }
+  advance(dt); drawLabel(); if (vr.tick % 20 === 0 || vr.hover !== vr.last) { vr.last = vr.hover; drawPanel(); }
+  renderer.render(scene, camera);
+}
+
+/* ---- 入、出 VR ---- */
+async function enterVR() {
+  let ok = false; try { ok = await navigator.xr.isSessionSupported('immersive-vr'); } catch (e) {}
+  if (!ok) { $('vrHint').showModal(); return; }
+  try {
+    const session = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'] });
+    vr.saved = { ...S }; vr.on = true; vr.text = ''; session.addEventListener('end', leaveVR);
+    S.view = 'vr'; rig.position.set(0, 0, 0); rig.rotation.set(0, 0, 0); scene.add(rig); rig.add(camera); camera.position.set(0, 0, 0); camera.quaternion.identity(); room.visible = true; ring.visible = true; renderer.autoClear = true;
+    renderer.setScissorTest(false); renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); vrMode(true); await renderer.xr.setSession(session); drawPanel();
+  } catch (e) { console.warn(e); if (vr.on) leaveVR(); $('vrHint').showModal(); }
+}
+function leaveVR() {
+  vr.on = false; vr.held = vr.grab = vr.job = null; renderer.xr.enabled = false; renderer.autoClear = false; room.visible = false; rig.remove(camera); scene.remove(rig); const b = S.bowl;
+  Object.assign(S, vr.saved, { free: null, bowl: b }); standG.children.forEach(m => { m.visible = m.castShadow = true; }); jet.length = 0; dk.fill(0); mapKey = ''; mapAt = 0; poseSeat(); aimAt(S.target || spotPoint(SPOTS[2])); changed(true); setRate(S.rate); applyCut();
+  for (const k of ['cut', 'heat', 'ghost']) $(k).setAttribute('aria-pressed', S[k]); setView(S.view); setTimeout(size, 60);
+}
+$('vr').onclick = enterVR; $('vrClose').onclick = () => $('vrHint').close();
+const vrReady = () => navigator.xr && navigator.xr.isSessionSupported('immersive-vr').then(ok => $('vr').classList.toggle('ready', ok)).catch(() => {});
+vrReady(); if (navigator.xr) navigator.xr.addEventListener('devicechange', vrReady);
+
 let last = 0;
-function loop(t) { requestAnimationFrame(loop); const dt = clamp((t - last) / 1000, .001, .033); last = t; if (document.hidden || window.__hold) return; advance(dt); moveCamera(dt); render(); }
-buildToilet(); size(); labels(); S.target = spotPoint(SPOTS[2]); aimAt(S.target); refresh(); setRate(S.rate); setView(S.view); Object.assign(orb, goal); requestAnimationFrame(loop);
-window.__sim = { S, count, advance, moveCamera, render, setTarget, setBowl, setView, spotPoint, SPOTS, refresh, get hit() { return hit; }, get peak() { return peakHold - D.waterY; }, get film() { return film.length; } };
+function loop(t, frame) { const dt = clamp((t - last) / 1000, .001, .033); last = t; if (vr.on) { if (frame && renderer.xr.isPresenting) vrFrame(dt, frame); return; } if (document.hidden || window.__hold) return; advance(dt); moveCamera(dt); render(); }
+buildToilet(); size(); labels(); S.target = spotPoint(SPOTS[2]); aimAt(S.target); refresh(); setRate(S.rate); setView(S.view); Object.assign(orb, goal); renderer.setAnimationLoop(loop);
+window.__sim = { vr, vrFrame, press, rig, panel, vrButtons, pan, drawPanel, renderer, vrMode, S, count, advance, moveCamera, render, setTarget, setBowl, setView, spotPoint, SPOTS, refresh, get hit() { return hit; }, get peak() { return peakHold - D.waterY; }, get film() { return film.length; } };
 }
 </script>
 </body>

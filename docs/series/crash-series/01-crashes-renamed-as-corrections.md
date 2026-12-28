@@ -45,6 +45,10 @@ status: published
 reading_time: 7
 series:
   order: 1
+updates:
+  - date: "2026-12-28"
+    text: "〈網路泡沫六階段，這次沒有按次序來〉：一個月後回頭對數，並更正了之三的一處錯誤。"
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
 ---
 # 台股一個月跌兩成四，卻只能叫「調整」：股災沒有消失，只是被攤分了
 

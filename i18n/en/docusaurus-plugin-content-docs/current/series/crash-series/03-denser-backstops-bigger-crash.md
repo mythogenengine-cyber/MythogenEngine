@@ -45,6 +45,13 @@ status: published
 reading_time: 18
 series:
   order: 3
+updates:
+  - date: "2026-12-28"
+    text: "The Six Stages of the Dot-Com Bust Are Arriving Out of Order checks this article's scorecard one month on: of the five transmission conditions, three have started to move and one had its pass mark changed."
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
+  - date: "2026-12-28"
+    text: "Correction to the Stabilization Fund's 2000 record. The corrected text and the original of 20 November are both in the section \"The backstops themselves can blow up\"."
+    link: "#the-backstops-themselves-can-blow-up"
 ---
 # The Denser the Backstops, the Bigger the Next Crash
 
@@ -110,9 +117,16 @@ This year's Taiwan market is a live example. The first article set out three cor
 
 ## The backstops themselves can blow up
 
-So far we have looked at backstops that cannot hold. There is another case fewer people think about: the backstop itself becomes the point of rupture. The past two decades offer at least three examples.
+So far we have looked at backstops that cannot hold. There is another case fewer people think about: the backstop itself becomes the point of rupture. Start with one that showed losses on paper but did not blow up in the end, then two that did.
+
+**Taiwan's National Stabilization Fund, 2000.** The Fund's first intervention came in March 2000, during Taiwan's first transfer of power between parties, and lasted five days. The most widely repeated story is that it lost about NT$50 billion, the Fund's only defeat. On 23 December 2026 the Fund denied it: the holdings from its first three interventions were handled together and sold off between 2001 and 2007, for a combined gain of about NT$18.6 billion, and all nine completed interventions closed at a profit. The deputy finance minister who runs its operations did acknowledge early losses, though smaller than claimed. I could not find an official figure for the first intervention on its own, so only one thing can be confirmed: it took pooled accounting and several years of waiting to produce this perfect record. The market will not remember the years of waiting. It will remember that "the Stabilization Fund is buying" means "buy" — exactly the moral hazard described earlier. The better a backstop's track record, the more heavily people bet on it; if it loses next time, the Fund will not be the only one losing.
+
+<details>
+<summary>Original text (20 November 2026 version)</summary>
 
 **Taiwan's National Stabilization Fund, 2000.** The Fund's first intervention came in March 2000, during Taiwan's first transfer of power between parties. It put in about NT$54 billion over five days and eventually lost about NT$50 billion — its only loss to date. All eight interventions since then have closed at a profit. That record of one loss and eight wins shows two things: a backstop can go in at the wrong time and lose heavily; and after eight straight wins, the market has learned that "the Stabilization Fund is buying" means "buy" — exactly the moral hazard described earlier. The better a backstop's track record, the more heavily people bet on it; if it loses next time, the Fund will not be the only one losing.
+
+</details>
 
 **Bond ETFs, March 2020.** ETF money has been the most important "shock absorber" of the past decade, and its promise is that you can sell at any time. But being able to sell the ETF at any time does not mean the assets underneath can be sold at any time. During the worst days of the pandemic panic, the largest US investment-grade corporate bond ETF (LQD) traded at a discount of about 5 percent to its net asset value; on 20 March alone, more than thirty bond ETFs traded at discounts of 5 percent or more. The market only steadied after the Federal Reserve announced on 23 March that it would buy corporate bonds and related ETFs directly. In other words, the first line of shock absorbers needed a second line to rescue it.
 
@@ -199,7 +213,9 @@ Back to that line in the group chat at the start of the first article: "Guessing
 
 - US inflation: [StockAnalysis](https://stockanalysis.com/news/us-cpi-rises-october-2026/), [Trading Economics](https://tradingeconomics.com/united-states/inflation-rate-mom/news/599994); 10-year yield: [Trading Economics](https://tradingeconomics.com/united-states/government-bond-yield/news/601580); December hike odds: [Equiti](https://www.equiti.com/uae-en/news/trade-reviews/treasury-yields-reclaim-5-threshold-as-inflation-pressures-mount/)
 - Stabilization Fund's funding sources (NT$500 billion includes NT$300 billion borrowed): [NOWnews](https://www.nownews.com/news/6890062) (Chinese)
-- Stabilization Fund's intervention record, one loss and eight wins: [Money Weekly](https://www.moneyweekly.com.tw/_Article?AID=260532) (Chinese)
+- Stabilization Fund's statement on its first three and all nine interventions: [CNA](https://www.cna.com.tw/news/afe/202612230342.aspx) (Chinese)
+- The deputy finance minister on early losses: [CNA](https://www.cna.com.tw/news/afe/202612230047.aspx) (Chinese)
+- The older "one loss, eight wins" account, since denied by the Fund: [Money Weekly](https://www.moneyweekly.com.tw/_Article?AID=260532) (Chinese)
 - Anthropic quarterly revenue: [Sacra](https://sacra.com/c/anthropic)
 - Off-balance-sheet debt, CoreWeave bonds, Nvidia/AMD/Google guarantee arrangements: see sources for Part 2
 - Anthropic third-quarter revenue and compute commitments: City AM (see Part 2)

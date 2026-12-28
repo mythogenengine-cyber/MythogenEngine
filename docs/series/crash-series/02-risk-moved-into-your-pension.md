@@ -45,6 +45,10 @@ status: published
 reading_time: 9
 series:
   order: 2
+updates:
+  - date: "2026-12-28"
+    text: "〈網路泡沫六階段，這次沒有按次序來〉：一個月後回頭對數，並更正了之三的一處錯誤。"
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
 ---
 # 看不見股災的原因：風險搬進了你的強積金
 

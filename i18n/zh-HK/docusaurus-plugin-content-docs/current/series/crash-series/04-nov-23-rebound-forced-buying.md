@@ -48,6 +48,10 @@ status: published
 reading_time: 9
 series:
   order: 4
+updates:
+  - date: "2026-12-28"
+    text: "〈網路泡沫六階段，這次沒有按次序來〉：一個月後回頭對數，並更正了之三的一處錯誤。"
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
 ---
 # 11 月 23 日那場反彈，主力是被迫平倉的人
 

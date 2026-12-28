@@ -45,6 +45,13 @@ status: published
 reading_time: 13
 series:
   order: 3
+updates:
+  - date: "2026-12-28"
+    text: "〈網路泡沫六階段，這次沒有按次序來〉拿本文的計分表對了一次數：五項傳導條件之中，三項開始有動靜，一項的及格線被改了。"
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
+  - date: "2026-12-28"
+    text: "更正國安基金二〇〇〇年的戰績。改正後的寫法和 11 月 20 日的原文，都在「防線本身也會爆」一節。"
+    link: "#防線本身也會爆"
 ---
 # 防線越撐越密，下一次股災會更大
 
@@ -110,9 +117,16 @@ series:
 
 ## 防線本身也會爆
 
-前面講的是防線撐不住。還有一種更少人想到的情況：防線自己就是爆點。過去二十年至少有三個例子。
+前面講的是防線撐不住。還有一種更少人想到的情況：防線自己就是爆點。先看一個帳面虧損過、最後沒有爆的例子，再看兩個真的爆過的。
+
+**台灣國安基金，二〇〇〇年。** 國安基金第一次進場是在二〇〇〇年三月政黨輪替期間，前後五天。坊間流傳最廣的說法，是這一次虧損約五百億元，成為唯一一敗。國安基金在二〇二六年十二月二十三日否認：首三次進場的持股合併處理，到二〇〇一至二〇〇七年才全部賣完，處分利益合共約一百八十六億元；九次已完成的任務全部獲利退場。財政部次長阮清華同時承認，初期確實有過虧損，只是沒有外界說的那麼多。我找不到官方公布第一次進場單獨的損益，所以能夠確認的只有一件事：早期進場的持股，要合併計算、等上幾年，才有這張全勝的成績單。市場不會記住等待的那幾年，只會記住「國安基金進場就是買點」，正是上面說的道德風險。防線的戰績越好，它被押注得越重；下一次要是輸，輸的就不只是國安基金自己。
+
+<details>
+<summary>原文（2026 年 11 月 20 日版本）</summary>
 
 **台灣國安基金，二〇〇〇年。** 國安基金第一次進場是在二〇〇〇年三月政黨輪替期間，五天投入約五百四十億元，最後虧損約五百億元，是成立至今唯一一次虧損。之後八次進場，全部獲利退場。這「一敗八勝」說明了兩件事：防線可以在錯的時間入場、蝕大錢；而連贏八次之後，市場就學會了「國安基金進場就是買點」，正是上面說的道德風險。防線的戰績越好，它被押注得越重；下一次要是輸，輸的就不只是國安基金自己。
+
+</details>
 
 **債券 ETF，二〇二〇年三月。** ETF 的資金是這十年最重要的「吸收器」，它的承諾是隨時可以賣。但 ETF 可以隨時賣，不等於它底下的資產可以隨時賣。疫情恐慌最嚴重的那幾天，美國最大的投資級公司債 ETF（LQD）交易價格比資產淨值低了約 5%；三月二十日一天，就有三十多隻債券 ETF 折價 5% 或以上。市場靠三月二十三日聯儲局宣佈直接買入公司債和相關 ETF，才穩住。也就是說，第一排的吸收器自己需要第二排來救。
 
@@ -199,7 +213,9 @@ series:
 
 - 美國通脹：[StockAnalysis](https://stockanalysis.com/news/us-cpi-rises-october-2026/)、[Trading Economics](https://tradingeconomics.com/united-states/inflation-rate-mom/news/599994)；十年期殖利率：[Trading Economics](https://tradingeconomics.com/united-states/government-bond-yield/news/601580)；十二月加息機率：[Equiti](https://www.equiti.com/uae-en/news/trade-reviews/treasury-yields-reclaim-5-threshold-as-inflation-pressures-mount/)
 - 國安基金資金來源（五千億含三千億借調）：[NOWnews](https://www.nownews.com/news/6890062)
-- 國安基金歷次績效、一敗八勝：[財訊](https://www.moneyweekly.com.tw/_Article?AID=260532)
+- 國安基金首三次及九次進場的損益說明：[中央社](https://www.cna.com.tw/news/afe/202612230342.aspx)
+- 財政部次長阮清華談早期虧損：[中央社](https://www.cna.com.tw/news/afe/202612230047.aspx)
+- 國安基金「一敗八勝」的舊說法（已被官方否認）：[財訊](https://www.moneyweekly.com.tw/_Article?AID=260532)
 - Anthropic 按季收入：[Sacra](https://sacra.com/c/anthropic)
 - 表外債務、CoreWeave 公司債、輝達／AMD／Google 擔保安排：見第二篇資料來源
 - Anthropic 第三季收入與算力承諾：City AM（見第二篇）

@@ -365,5 +365,9 @@
   "hubs.readArticle": {
     "message": "Read Article",
     "description": "Read article link"
+  },
+  "mythogen.docUpdates.title": {
+    "message": "Updates",
+    "description": "Heading of the box listing later updates to an article"
   }
 }

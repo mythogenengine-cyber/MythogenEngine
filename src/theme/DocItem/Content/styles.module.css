@@ -1,0 +1,48 @@
+/* 「後續更新」框：沿用網站的主色（青）和深色底，和文章正文分開。 */
+.updates {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: 0.25rem;
+  background: var(--color-surface-container-low);
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ifm-color-primary);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.35rem 0;
+  line-height: 1.6;
+  color: var(--color-on-surface);
+}
+
+.item + .item {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.date {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-surface-variant);
+}
+
+.text {
+  flex: 1 1 18rem;
+  font-size: 1rem;
+}

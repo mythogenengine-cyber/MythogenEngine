@@ -83,6 +83,21 @@ h1, h2, h3, h4 {
   margin-top: 3rem;
 }
 
+/* 手機：文章標題和小標縮細，免得標題佔滿成個畫面 */
+@media (max-width: 996px) {
+  .markdown h1 {
+    font-size: 2.25rem;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin-top: 2.25rem;
+  }
+}
+
 .markdown p {
   font-size: 1.125rem;
   line-height: 1.8;

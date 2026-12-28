@@ -45,6 +45,10 @@ status: published
 reading_time: 11
 series:
   order: 1
+updates:
+  - date: "2026-12-28"
+    text: "The Six Stages of the Dot-Com Bust Are Arriving Out of Order: the series checked one month on, with a correction to Part 3."
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
 ---
 # Taiwan Stocks Fell 24% in a Month, Yet It Can Only Be Called a "Correction": Crashes Haven't Disappeared, They've Been Spread Out
 

@@ -566,8 +566,8 @@
         "id": "crash-series",
         "title": "股災去了哪裡",
         "description": "2026 年下半年，台股一個月跌兩成四，美股兩週內兩次單日急跌，市場仍然只叫它「調整」。這三篇不預測日期，只問三個問題：股災為甚麼不再被叫作股災？損失被攤到了誰身上？撐住市場的防線又能撐多久？",
-        "itemsCount": 5,
-        "dateRange": "2026-11-23 ~ 2026-11-25",
+        "itemsCount": 6,
+        "dateRange": "2026-11-23 ~ 2026-12-28",
         "docs": [
           {
             "id": "series/crash-series/preface",
@@ -607,6 +607,14 @@
             "date": "2026-11-25",
             "description": "看懂機械式買賣盤，避免在反彈中接貨",
             "url": "/docs/crash-series/nov-23-rebound-forced-buying",
+            "category": "資本與退出機制"
+          },
+          {
+            "id": "series/crash-series/dotcom-six-stages-out-of-order",
+            "title": "網路泡沫六階段，這次沒有按次序來：業績還沒崩，護盤的錢先吃緊（2026 年 12 月記錄）",
+            "date": "2026-12-28",
+            "description": "用 2000 年網路泡沫的六個階段對照 2026 年底：加息和質疑已經出現，業績還沒有崩，財務問題卻先浮面，台灣護盤的錢也開始吃緊。附 11 月 20 日計分表的一個月對數。",
+            "url": "/docs/crash-series/dotcom-six-stages-out-of-order",
             "category": "資本與退出機制"
           }
         ]
@@ -1326,8 +1334,8 @@
         "id": "crash-series",
         "title": "股災去了哪裡",
         "description": "2026 年下半年，台股一個月跌兩成四，美股兩週內兩次單日急跌，市場仍然只叫它「調整」。這三篇不預測日期，只問三個問題：股災為甚麼不再被叫作股災？損失被攤到了誰身上？撐住市場的防線又能撐多久？",
-        "itemsCount": 5,
-        "dateRange": "2026-11-23 ~ 2026-11-25",
+        "itemsCount": 6,
+        "dateRange": "2026-11-23 ~ 2026-12-28",
         "docs": [
           {
             "id": "series/crash-series/preface",
@@ -1367,6 +1375,14 @@
             "date": "2026-11-25",
             "description": "看懂機械式買賣盤，避免在反彈中接貨",
             "url": "/docs/crash-series/nov-23-rebound-forced-buying",
+            "category": "資本與退出機制"
+          },
+          {
+            "id": "series/crash-series/dotcom-six-stages-out-of-order",
+            "title": "網路泡沫六階段，這次沒有按次序來：業績還沒崩，護盤的錢先吃緊（2026 年 12 月記錄）",
+            "date": "2026-12-28",
+            "description": "用 2000 年網路泡沫的六個階段對照 2026 年底：加息和質疑已經出現，業績還沒有崩，財務問題卻先浮面，台灣護盤的錢也開始吃緊。附 11 月 20 日計分表的一個月對數。",
+            "url": "/docs/crash-series/dotcom-six-stages-out-of-order",
             "category": "資本與退出機制"
           }
         ]
@@ -2086,8 +2102,8 @@
         "id": "crash-series",
         "title": "Where Did the Crashes Go?",
         "description": "In the second half of 2026, Taiwan's market fell 24% in a month and US stocks had two sharp one-day drops within two weeks, yet the market still only calls it a \"correction.\" These three articles do not predict dates. They ask three questions: why crashes are no longer called crashes, whose shoulders the losses landed on, and how long the backstops holding up the market can hold.",
-        "itemsCount": 5,
-        "dateRange": "2026-11-23 ~ 2026-11-25",
+        "itemsCount": 6,
+        "dateRange": "2026-11-23 ~ 2026-12-28",
         "docs": [
           {
             "id": "series/crash-series/preface",
@@ -2127,6 +2143,14 @@
             "date": "2026-11-25",
             "description": "Understanding mechanical buying and selling, so you don't buy into the next rebound",
             "url": "/docs/crash-series/nov-23-rebound-forced-buying",
+            "category": "資本與退出機制"
+          },
+          {
+            "id": "series/crash-series/dotcom-six-stages-out-of-order",
+            "title": "The Six Stages of the Dot-Com Bust Are Arriving Out of Order: Earnings Haven't Cracked, but the Rescue Money Is Running Tight (December 2026 Record)",
+            "date": "2026-12-28",
+            "description": "Setting the six stages of the dot-com bust against the end of 2026: rate hikes and doubts have arrived, earnings have not cracked, yet financial problems surfaced first and Taiwan's rescue money is running tight. Includes a one-month check of the November 20 scorecard.",
+            "url": "/docs/crash-series/dotcom-six-stages-out-of-order",
             "category": "資本與退出機制"
           }
         ]

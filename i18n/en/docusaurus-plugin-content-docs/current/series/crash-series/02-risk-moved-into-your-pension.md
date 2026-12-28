@@ -45,6 +45,10 @@ status: published
 reading_time: 13
 series:
   order: 2
+updates:
+  - date: "2026-12-28"
+    text: "The Six Stages of the Dot-Com Bust Are Arriving Out of Order: the series checked one month on, with a correction to Part 3."
+    link: /docs/crash-series/dotcom-six-stages-out-of-order
 ---
 # Why You Can't See the Crash: The Risk Has Moved into Your MPF
 

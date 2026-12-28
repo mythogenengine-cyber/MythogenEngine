@@ -45,6 +45,20 @@
    - 作者署名一律寫「@Mythogen Engine」，不可簡寫成「@Mythogen」。
 3. 翻譯：`i18n/zh-HK/docusaurus-plugin-content-docs/current/` 與 `i18n/en/docusaurus-plugin-content-docs/current/` 下建立**完全相同路徑、相同檔名**的檔案（`lang: zh-HK` / `lang: en`），`slug` 與原文相同。
 
+## 3a. 舊文的後續更新與更正
+
+舊文有了跟進文或更正時，不要改寫舊文的判斷，只在舊文 YAML 加 `updates:`，網站會在文章頂部顯示「後續更新」框（模板：`src/theme/DocItem/Content/`），新的排在最上面。三個語言版本各寫一次。
+
+```yaml
+updates:
+  - date: "2026-12-28"          # 必填，YYYY-MM-DD，要加引號
+    text: "一句說明"             # 必填
+    link: /docs/<slug>           # 選填：站內頁 /docs/...（不要加 /en 或 /zh-HK），同頁小節 "#小節標題"，或 https://...
+```
+
+- 原文寫錯要更正時：改正後的段落放在原位，原段落一字不改放在其下的 `<details><summary>原文（YYYY 年 M 月 D 日版本）</summary>` … `</details>` 內（英文版：`Original text (D Month YYYY version)`），不要刪除。
+- 再加一條 `updates` 說明更正了甚麼、在哪一節。
+
 ## 4. 完成後必做
 
 1. 執行 `npm run build`。

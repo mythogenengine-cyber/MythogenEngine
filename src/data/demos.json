@@ -8,6 +8,23 @@
   "open": { "zh-Hant": "開啟程式", "zh-HK": "開啟程式", "en": "Open demo" },
   "items": [
     {
+      "id": "jqdh",
+      "url": "/demo/jqdh/",
+      "image": "/demo/jqdh/preview.jpg",
+      "date": "2026-12-31",
+      "languages": "中文（繁體） · 公開測試版 Public beta",
+      "title": {
+        "zh-Hant": "景氣遁環",
+        "zh-HK": "景氣遁環",
+        "en": "景氣遁環 (Boom-and-Bust Card Game)"
+      },
+      "summary": {
+        "zh-Hant": "借錢致富，再撐過末世。1 至 4 個真人和電腦一起建造一座城市的卡牌遊戲：甚麼時候借、甚麼時候還、甚麼時候走，全由你決定。程式邊玩邊教。",
+        "zh-HK": "借錢發達，再捱過末世。1 至 4 個真人連同電腦一齊起一座城市嘅卡牌遊戲：幾時借、幾時還、幾時走，全部你話事。程式邊玩邊教。",
+        "en": "A card game about getting rich on debt and surviving the crash. One to four people on one device, plus computer players, build a city together: when to borrow, when to repay and when to leave is up to you. In Traditional Chinese only for now."
+      }
+    },
+    {
       "id": "splashback",
       "url": "/demo/splashback/",
       "image": "/demo/splashback/preview.jpg",
